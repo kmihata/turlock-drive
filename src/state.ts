@@ -36,6 +36,8 @@ export interface Position {
   offMi: number;
   at: number; // ms
   accuracy?: number;
+  lat?: number;
+  lon?: number;
   source: 'gps' | 'manual';
 }
 
@@ -55,7 +57,7 @@ export function useLocation(manual: number | null) {
       (p) => {
         const { rm, offMi } = projectToRoute(p.coords.latitude, p.coords.longitude);
         setErr(null);
-        setFix({ rm, offMi, at: p.timestamp || Date.now(), accuracy: p.coords.accuracy, source: 'gps' });
+        setFix({ rm, offMi, at: p.timestamp || Date.now(), accuracy: p.coords.accuracy, lat: p.coords.latitude, lon: p.coords.longitude, source: 'gps' });
       },
       (e) => setErr(e.code === e.PERMISSION_DENIED ? 'denied' : 'unavailable'),
       { enableHighAccuracy: true, maximumAge: 15000, timeout: 30000 },

@@ -238,20 +238,22 @@ export const nowMinOfDay = (d = new Date()) => d.getHours() * 60 + d.getMinutes(
 
 // ---------- starting from home ----------
 
-/**
- * Where home meets the route. Saved on the phone only, and deliberately not an
- * address or coordinates: just the I-5 joining mile and the minutes to reach it.
- */
+/** Where the drive from home meets I-5, and the minutes it takes to get there. */
 export interface Home {
   rm: number;
   joinMin: number;
 }
 
-/** Rough minutes from a point off the route to I-5. The user can correct it. */
-export const estimateJoinMin = (offMi: number) => Math.max(1, Math.round(2 + offMi * 2));
+/** Straight-line miles from a point to the junction where we join I-5. */
+export function milesToJoin(lat: number, lon: number): number {
+  return Math.hypot((lon - plan.join.lon) * Math.cos((lat * Math.PI) / 180), lat - plan.join.lat) * MI_PER_DEG;
+}
 
-/** Home can only be set near the Seattle end of the route. */
-export const HOME_MAX_RM = 60;
+/** Rough minutes to the junction, mostly freeway. The user can correct it. */
+export const estimateJoinMin = (mi: number) => Math.max(1, Math.round(3 + mi * 1.7));
+
+/** Heading south, off I-5, and not yet past the junction. */
+export const beforeJoin = (rm: number, off: boolean, dir: Dir) => off && dir === 'SB' && rm <= plan.join.rm + 0.5;
 
 /** Off the freeway, allowing for a poor GPS fix. */
 export const isOffRoute = (offMi: number, accuracyM = 0) => offMi > Math.max(0.3, accuracyM / 1609);
@@ -287,7 +289,7 @@ export function southboundDay(leaveMin: number, weekend: boolean, shiftSet: 'lon
     home ? leaveMin + home.joinMin + withStops(driveMinAt(rm) - driveMinAt(home.rm)) : leaveMin + withStops(driveMinAt(rm));
   const rows: Row[] = [];
   rows.push({ time: leaveMin, name: home ? 'Leave home' : 'Leave Seattle', note: '', kind: 'place' });
-  if (home) rows.push({ time: leaveMin + home.joinMin, name: 'Get on I-5', note: describeWhere(home.rm, 'SB'), kind: 'place' });
+  if (home) rows.push({ time: leaveMin + home.joinMin, name: 'Get on I-5', note: `at ${plan.join.name}, from ${plan.join.via}`, kind: 'place' });
   for (const h of plan.hotspots) {
     if (home && h.rm < home.rm) continue;
     const t = at(h.rm);

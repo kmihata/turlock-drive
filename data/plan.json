@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22b",
+  "version": "2026-12-22c",
   "updated": "2026-12-22T08:00:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
@@ -107,7 +107,7 @@
       "rm": 4
     },
     {
-      "name": "Tukwila",
+      "name": "Southcenter",
       "rm": 11
     },
     {
@@ -773,5 +773,13 @@
       "query": "Curly Redwood Lodge CA"
     }
   ],
-  "hotelsChecked": "2026-12-15"
+  "hotelsChecked": "2026-12-15",
+  "join": {
+    "name": "Southcenter",
+    "via": "I-405",
+    "rm": 11.36,
+    "lat": 47.4625,
+    "lon": -122.2655,
+    "defaultMin": 20
+  }
 }

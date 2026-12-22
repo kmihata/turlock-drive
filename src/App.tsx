@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { plan } from './data';
-import { describeWhere, destination, estimateJoinMin, fmtClock, HOME_MAX_RM, isOffRoute, milesToGo, nowMinOfDay, type Home } from './model';
+import { beforeJoin, describeWhere, destination, estimateJoinMin, fmtClock, isOffRoute, milesToGo, milesToJoin, nowMinOfDay, type Home } from './model';
 import { AllStops, DayPlan, Hotels, Print, Tonight, Where } from './Screens';
 import { NextHour } from './NextHour';
 import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
@@ -30,7 +30,8 @@ export function App() {
   const s: Settings = { ...DEFAULTS, ...saved };
   const set = (p: Partial<Settings>) => setSaved({ ...s, ...p });
   const [manual, setManual] = useStored<number | null>('manualRm', null);
-  const [home, setHome] = useStored<Home | null>('home', null);
+  const [savedMin, setJoinMin] = useStored<number | null>('joinMin', null);
+  const home: Home = { rm: plan.join.rm, joinMin: savedMin ?? plan.join.defaultMin };
   const loc = useLocation(manual);
   const online = useOnline();
   const [, tick] = useState(0);
@@ -39,11 +40,16 @@ export function App() {
     return () => clearInterval(t);
   }, []);
 
-  const here = loc.pos?.rm ?? null;
   const pos = loc.pos;
   const off = pos?.source === 'gps' && isOffRoute(pos.offMi, pos.accuracy);
-  const nearStart = here != null && here <= HOME_MAX_RM;
-  const joinMin = pos ? (home && Math.abs(home.rm - pos.rm) < 1 ? home.joinMin : estimateJoinMin(pos.offMi)) : 0;
+  // Before the junction, the trip along I-5 starts at the junction, not at the
+  // nearest bit of freeway.
+  const joining = pos != null && beforeJoin(pos.rm, off, s.dir);
+  const here = joining ? plan.join.rm : (pos?.rm ?? null);
+  const joinMi = pos?.lat != null ? milesToJoin(pos.lat, pos.lon!) : 0;
+  const est = estimateJoinMin(joinMi);
+  // Trust the saved minutes at home; once clearly on the way, use distance.
+  const joinMin = savedMin != null && est >= savedMin * 0.7 ? savedMin : est;
   const [name, ...rest] = route.split('/');
   const pill = loc.status === 'live' ? 'live' : loc.status === 'stale' || loc.status === 'manual' || loc.status === 'waiting' ? loc.status : 'off';
   const st = statusText(loc.status, loc.ageMin, loc.pos?.at);
@@ -58,7 +64,7 @@ export function App() {
       </div>
     );
   } else if (name === 'all') body = <AllStops s={s} here={here!} />;
-  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setHome={setHome} pos={pos} />;
+  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} />;
   else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} home={home} />;
   else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
   else if (name === 'where')
@@ -78,9 +84,9 @@ export function App() {
           </div>
           {here != null ? (
             <div className="where">
-              {off ? (nearStart && s.dir === 'SB' ? 'Not on I-5 yet' : 'Off I-5') : `I-5 ${s.dir === 'SB' ? 'South' : 'North'} · ${describeWhere(here, s.dir)}`}
+              {joining ? 'Not on I-5 yet' : off ? 'Off I-5' : `I-5 ${s.dir === 'SB' ? 'South' : 'North'} · ${describeWhere(here, s.dir)}`}
               <small>
-                {off ? `I-5 is ${pos!.offMi.toFixed(1)} mi away, ${describeWhere(here, s.dir)}` : `${milesToGo(here, s.dir)} mi to ${destination(s.dir)}`}
+                {joining ? `${plan.join.via} to I-5 at ${plan.join.name}, ${Math.round(joinMi)} mi away` : off ? `I-5 is ${pos!.offMi.toFixed(1)} mi away, ${describeWhere(here, s.dir)}` : `${milesToGo(here, s.dir)} mi to ${destination(s.dir)}`}
               </small>
             </div>
           ) : (
@@ -93,13 +99,12 @@ export function App() {
         </header>
       )}
       <main>
-        {off && nearStart && needsHere && (
+        {joining && needsHere && (
           <div className="banner info">
-            {s.dir === 'SB' ? `Times below start when you get on I-5. Add about ${joinMin} min to get there.` : `Times below are measured from I-5, about ${joinMin} min away.`}
-            {!home && s.dir === 'SB' && <> <a href="#/day">Leaving from your house?</a></>}
+            Times below start at {plan.join.name}. Add about {joinMin} min to get there.
           </div>
         )}
-        {loc.pos && loc.pos.offMi > 3 && !nearStart && needsHere && (
+        {loc.pos && loc.pos.offMi > 3 && !joining && needsHere && (
           <div className="banner warn">
             Off plan · {Math.round(loc.pos.offMi)} mi from I-5. Times assume you rejoin near mile {Math.round(loc.pos.rm)}. For other options on this road, ask R2.
           </div>

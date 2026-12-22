@@ -24,6 +24,8 @@ export const PlanSchema = z.object({
       ),
   }),
   places: z.array(z.object({ name: z.string(), rm: z.number() })).min(2),
+  // Where the drive from home meets I-5. A junction, never a home address.
+  join: z.object({ name: z.string(), via: z.string(), rm: z.number(), lat: z.number(), lon: z.number(), defaultMin: z.number() }),
   hotspots: z.array(
     z.object({
       name: z.string(),

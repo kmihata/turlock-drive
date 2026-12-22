@@ -25,8 +25,8 @@ check fails, nothing deploys and the last good version stays live.
 - `data/route.json` — simplified route line (OSRM), used to place a GPS fix.
 
 **Kept out of this public repo:** exact home and Turlock addresses, travellers'
-names, booking confirmation numbers. "Start from here" on Day plan saves only the
-I-5 joining mile and minutes, on the phone. A booking can be saved on the phone, where
+names, booking confirmation numbers. The drive starts at a
+freeway junction (`join` in plan.json); minutes from home are saved on the phone. A booking can be saved on the phone, where
 it stays.
 
 ## Develop

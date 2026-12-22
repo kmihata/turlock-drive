@@ -3,7 +3,7 @@ import planJson from '../data/plan.json';
 import stopsJson from '../data/stops.json';
 import routeJson from '../data/route.json';
 import { PlanSchema, RouteSchema, StopsSchema } from './data';
-import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops } from './model';
+import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops, beforeJoin, milesToJoin } from './model';
 
 // CI runs this before every deploy: a bad edit to data/*.json fails here and
 // the last good version stays live.
@@ -90,12 +90,18 @@ describe('model', () => {
     expect(b.through - a.through).toBeCloseTo(shift);
     expect(b.coast[0].home - a.coast[0].home).toBeCloseTo(shift);
   });
-  it('knows when we are not on I-5', () => {
-    const away = projectToRoute(47.68, -122.38); // a made-up spot north-west of downtown
-    expect(away.rm).toBeLessThan(1);
-    expect(isOffRoute(away.offMi, 20)).toBe(true);
-    expect(estimateJoinMin(away.offMi)).toBeGreaterThan(5);
-    const on = projectToRoute(47.463, -122.262);
-    expect(isOffRoute(on.offMi, 1000)).toBe(false);
+  it('joins I-5 at Southcenter, from I-405', () => {
+    const { join } = PlanSchema.parse(planJson);
+    const j = projectToRoute(join.lat, join.lon);
+    expect(Math.abs(j.rm - join.rm)).toBeLessThan(0.5);
+    expect(j.offMi).toBeLessThan(0.3);
+    // Made-up Eastside spots: a park in Bellevue, and I-405 in Renton.
+    for (const [lat, lon] of [[47.612, -122.204], [47.5, -122.2]]) {
+      const p = projectToRoute(lat, lon);
+      expect(beforeJoin(p.rm, isOffRoute(p.offMi, 20), 'SB')).toBe(true);
+    }
+    expect(estimateJoinMin(milesToJoin(47.612, -122.204))).toBeGreaterThan(estimateJoinMin(milesToJoin(47.5, -122.2)));
+    const past = projectToRoute(42.33, -122.98);
+    expect(beforeJoin(past.rm, true, 'SB')).toBe(false);
   });
 });
