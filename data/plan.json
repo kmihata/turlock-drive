@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22a",
+  "version": "2026-12-22b",
   "updated": "2026-12-22T08:00:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
@@ -99,8 +99,24 @@
   },
   "places": [
     {
-      "name": "Seattle",
+      "name": "Downtown Seattle",
       "rm": 0
+    },
+    {
+      "name": "Georgetown",
+      "rm": 4
+    },
+    {
+      "name": "Tukwila",
+      "rm": 11
+    },
+    {
+      "name": "SeaTac / Kent",
+      "rm": 17
+    },
+    {
+      "name": "Federal Way",
+      "rm": 22
     },
     {
       "name": "Tacoma",

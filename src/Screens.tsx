@@ -11,12 +11,16 @@ import {
   nowMinOfDay,
   parseHHMM,
   returnPlan,
+  describeWhere,
+  estimateJoinMin,
+  HOME_MAX_RM,
+  type Home,
   southboundDay,
   stopLabel,
   stopsAhead,
   type Family,
 } from './model';
-import { useStored, type Settings } from './state';
+import { useStored, type Position, type Settings } from './state';
 import { Seg, Tag } from './ui';
 
 // ---------- All stops ----------
@@ -82,18 +86,51 @@ export function AllStops({ s, here }: { s: Settings; here: number }) {
 
 // ---------- Day plan (southbound) ----------
 
-export function DayPlan({ s, set }: { s: Settings; set: (p: Partial<Settings>) => void }) {
+function HomeStart({ home, setHome, pos }: { home: Home | null; setHome: (h: Home | null) => void; pos: Position | null }) {
+  const fresh = pos?.source === 'gps' && Date.now() - pos.at < 5 * 60000;
+  if (home)
+    return (
+      <div className="branch">
+        <h3>Starting from your house</h3>
+        <span style={{ fontSize: 14, color: 'var(--dim)' }}>You get on I-5 {describeWhere(home.rm, 'SB')}.</span>
+        <label className="row" style={{ fontSize: 15 }}>
+          Minutes from home to I-5
+          <select value={home.joinMin} onChange={(e) => setHome({ ...home, joinMin: Number(e.target.value) })}>
+            {Array.from({ length: 60 }, (_, i) => i + 1).map((m) => (
+              <option key={m} value={m}>{m}</option>
+            ))}
+          </select>
+        </label>
+        <button className="btn ghost" onClick={() => setHome(null)}>Clear, start from downtown</button>
+      </div>
+    );
+  return (
+    <div className="branch">
+      <h3>Leaving from your house?</h3>
+      {fresh && pos.rm <= HOME_MAX_RM ? (
+        <button className="btn amber" onClick={() => setHome({ rm: pos.rm, joinMin: Math.min(60, estimateJoinMin(pos.offMi)) })}>
+          I'm at home: start from here
+        </button>
+      ) : (
+        <span style={{ fontSize: 15 }}>Open this screen at home, with location on, to set it.</span>
+      )}
+      <span style={{ fontSize: 13, color: 'var(--dim)' }}>Saved on this phone only. Your address isn't stored.</span>
+    </div>
+  );
+}
+
+export function DayPlan({ s, set, home, setHome, pos }: { s: Settings; set: (p: Partial<Settings>) => void; home: Home | null; setHome: (h: Home | null) => void; pos: Position | null }) {
   const [day, setDay] = useStored('tripDay', plan.defaultTripDay);
   const [leave, setLeave] = useStored('leave', parseHHMM(plan.defaultLeave));
   const d = plan.tripDays.find((x) => x.date === day) ?? plan.tripDays[0];
-  const rows = southboundDay(leave, d.weekend, s.shiftSet);
+  const rows = southboundDay(leave, d.weekend, s.shiftSet, home);
   const arrive = rows[rows.length - 1];
   return (
     <>
-      <h1 style={{ fontSize: 20 }}>{d.label} · Seattle to Turlock</h1>
+      <h1 style={{ fontSize: 20 }}>{d.label} · {home ? 'Home' : 'Seattle'} to Turlock</h1>
       {plan.tripDays.length > 1 && <Seg label="Day" value={d.date} onChange={setDay} options={plan.tripDays.map((t) => ({ v: t.date, label: t.label }))} />}
       <label className="field">
-        Leave Seattle at <b style={{ fontSize: 20, color: 'var(--text)' }}>{fmtClock(leave)}</b>
+        Leave {home ? 'home' : 'Seattle'} at <b style={{ fontSize: 20, color: 'var(--text)' }}>{fmtClock(leave)}</b>
         <input type="range" min={120} max={480} step={15} value={leave} onChange={(e) => setLeave(Number(e.target.value))} />
       </label>
       <div className="banner info">
@@ -103,6 +140,7 @@ export function DayPlan({ s, set }: { s: Settings; set: (p: Partial<Settings>) =
         <span style={{ color: 'var(--dim)', fontSize: 14 }}>Shifts</span>
         <Seg label="Shift length" value={s.shiftSet} onChange={(v) => set({ shiftSet: v })} options={[{ v: 'long', label: plan.shifts.long.label }, { v: 'short', label: plan.shifts.short.label }]} />
       </div>
+      <HomeStart home={home} setHome={setHome} pos={pos} />
       <div className="timeline">
         {rows.map((r, i) => (
           <div style={{ display: 'contents' }} key={i}>
@@ -121,12 +159,12 @@ export function DayPlan({ s, set }: { s: Settings; set: (p: Partial<Settings>) =
 
 // ---------- Tonight (return planner) ----------
 
-export function Tonight({ here, dir }: { here: number; dir: Dir }) {
+export function Tonight({ here, dir, home }: { here: number; dir: Dir; home: Home | null }) {
   const [useNow, setUseNow] = useState(dir === 'NB');
   const [leaveStr, setLeaveStr] = useStored('returnLeave', plan.return.defaultLeave);
   const startRm = dir === 'NB' && useNow ? here : TOTAL_RM;
   const start = useNow ? nowMinOfDay() : parseHHMM(leaveStr);
-  const { nights, best, coast, through } = returnPlan(startRm, start);
+  const { nights, best, coast, through } = returnPlan(startRm, start, home);
   return (
     <>
       <h1 style={{ fontSize: 20 }}>Heading home · {plan.return.label}</h1>

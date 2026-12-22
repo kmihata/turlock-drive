@@ -3,7 +3,7 @@ import planJson from '../data/plan.json';
 import stopsJson from '../data/stops.json';
 import routeJson from '../data/route.json';
 import { PlanSchema, RouteSchema, StopsSchema } from './data';
-import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan } from './model';
+import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops } from './model';
 
 // CI runs this before every deploy: a bad edit to data/*.json fails here and
 // the last good version stays live.
@@ -75,5 +75,27 @@ describe('model', () => {
   it('every overnight town, I-5 and coast, has hotels', () => {
     const p = PlanSchema.parse(planJson);
     for (const t of [...p.return.overnights, ...p.return.coast]) expect(p.hotels.some((h) => h.town === t.town), t.town).toBe(true);
+  });
+  it('starts and ends at home when home is set', () => {
+    const home = { rm: 8, joinMin: 12 };
+    const four = parseHHMM('04:00');
+    const last = (r: ReturnType<typeof southboundDay>) => r[r.length - 1].time;
+    const base = southboundDay(four, true, 'long'), mine = southboundDay(four, true, 'long', home);
+    expect(mine[0]).toMatchObject({ name: 'Leave home', time: four });
+    expect(mine[1]).toMatchObject({ name: 'Get on I-5', time: four + 12 });
+    const shift = 12 - withStops(driveMinAt(8));
+    expect(last(mine) - last(base)).toBeCloseTo(shift);
+    const a = returnPlan(840, 600), b = returnPlan(840, 600, home);
+    expect(b.nights[0].home - a.nights[0].home).toBeCloseTo(shift);
+    expect(b.through - a.through).toBeCloseTo(shift);
+    expect(b.coast[0].home - a.coast[0].home).toBeCloseTo(shift);
+  });
+  it('knows when we are not on I-5', () => {
+    const away = projectToRoute(47.68, -122.38); // a made-up spot north-west of downtown
+    expect(away.rm).toBeLessThan(1);
+    expect(isOffRoute(away.offMi, 20)).toBe(true);
+    expect(estimateJoinMin(away.offMi)).toBeGreaterThan(5);
+    const on = projectToRoute(47.463, -122.262);
+    expect(isOffRoute(on.offMi, 1000)).toBe(false);
   });
 });

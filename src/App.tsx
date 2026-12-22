@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { plan } from './data';
-import { describeWhere, destination, fmtClock, milesToGo, nowMinOfDay } from './model';
+import { describeWhere, destination, estimateJoinMin, fmtClock, HOME_MAX_RM, isOffRoute, milesToGo, nowMinOfDay, type Home } from './model';
 import { AllStops, DayPlan, Hotels, Print, Tonight, Where } from './Screens';
 import { NextHour } from './NextHour';
 import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
@@ -30,6 +30,7 @@ export function App() {
   const s: Settings = { ...DEFAULTS, ...saved };
   const set = (p: Partial<Settings>) => setSaved({ ...s, ...p });
   const [manual, setManual] = useStored<number | null>('manualRm', null);
+  const [home, setHome] = useStored<Home | null>('home', null);
   const loc = useLocation(manual);
   const online = useOnline();
   const [, tick] = useState(0);
@@ -39,6 +40,10 @@ export function App() {
   }, []);
 
   const here = loc.pos?.rm ?? null;
+  const pos = loc.pos;
+  const off = pos?.source === 'gps' && isOffRoute(pos.offMi, pos.accuracy);
+  const nearStart = here != null && here <= HOME_MAX_RM;
+  const joinMin = pos ? (home && Math.abs(home.rm - pos.rm) < 1 ? home.joinMin : estimateJoinMin(pos.offMi)) : 0;
   const [name, ...rest] = route.split('/');
   const pill = loc.status === 'live' ? 'live' : loc.status === 'stale' || loc.status === 'manual' || loc.status === 'waiting' ? loc.status : 'off';
   const st = statusText(loc.status, loc.ageMin, loc.pos?.at);
@@ -53,8 +58,8 @@ export function App() {
       </div>
     );
   } else if (name === 'all') body = <AllStops s={s} here={here!} />;
-  else if (name === 'day') body = <DayPlan s={s} set={set} />;
-  else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} />;
+  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setHome={setHome} pos={pos} />;
+  else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} home={home} />;
   else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
   else if (name === 'where')
     body = <Where s={s} set={set} manual={manual} setManual={setManual} status={st} retry={loc.retry} />;
@@ -73,10 +78,9 @@ export function App() {
           </div>
           {here != null ? (
             <div className="where">
-              I-5 {s.dir === 'SB' ? 'South' : 'North'} · {describeWhere(here, s.dir)}
+              {off ? (nearStart && s.dir === 'SB' ? 'Not on I-5 yet' : 'Off I-5') : `I-5 ${s.dir === 'SB' ? 'South' : 'North'} · ${describeWhere(here, s.dir)}`}
               <small>
-                {milesToGo(here, s.dir)} mi to {destination(s.dir)}
-                {loc.pos && loc.pos.offMi > 3 ? ` · off plan, ${Math.round(loc.pos.offMi)} mi from I-5` : ''}
+                {off ? `I-5 is ${pos!.offMi.toFixed(1)} mi away, ${describeWhere(here, s.dir)}` : `${milesToGo(here, s.dir)} mi to ${destination(s.dir)}`}
               </small>
             </div>
           ) : (
@@ -89,7 +93,13 @@ export function App() {
         </header>
       )}
       <main>
-        {loc.pos && loc.pos.offMi > 3 && needsHere && (
+        {off && nearStart && needsHere && (
+          <div className="banner info">
+            {s.dir === 'SB' ? `Times below start when you get on I-5. Add about ${joinMin} min to get there.` : `Times below are measured from I-5, about ${joinMin} min away.`}
+            {!home && s.dir === 'SB' && <> <a href="#/day">Leaving from your house?</a></>}
+          </div>
+        )}
+        {loc.pos && loc.pos.offMi > 3 && !nearStart && needsHere && (
           <div className="banner warn">
             Off plan · {Math.round(loc.pos.offMi)} mi from I-5. Times assume you rejoin near mile {Math.round(loc.pos.rm)}. For other options on this road, ask R2.
           </div>

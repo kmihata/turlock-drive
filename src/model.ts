@@ -236,6 +236,26 @@ export function fmtHours(min: number): string {
 
 export const nowMinOfDay = (d = new Date()) => d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
 
+// ---------- starting from home ----------
+
+/**
+ * Where home meets the route. Saved on the phone only, and deliberately not an
+ * address or coordinates: just the I-5 joining mile and the minutes to reach it.
+ */
+export interface Home {
+  rm: number;
+  joinMin: number;
+}
+
+/** Rough minutes from a point off the route to I-5. The user can correct it. */
+export const estimateJoinMin = (offMi: number) => Math.max(1, Math.round(2 + offMi * 2));
+
+/** Home can only be set near the Seattle end of the route. */
+export const HOME_MAX_RM = 60;
+
+/** Off the freeway, allowing for a poor GPS fix. */
+export const isOffRoute = (offMi: number, accuracyM = 0) => offMi > Math.max(0.3, accuracyM / 1609);
+
 // ---------- day plan ----------
 
 export interface Row {
@@ -262,11 +282,14 @@ export function hotspotStatus(rm: number, clock: number, weekend: boolean, dir: 
   return { hit: false, label: weekend ? 'no weekend peak' : 'clear of the peak' };
 }
 
-export function southboundDay(leaveMin: number, weekend: boolean, shiftSet: 'long' | 'short'): Row[] {
-  const at = (rm: number) => leaveMin + withStops(driveMinAt(rm));
+export function southboundDay(leaveMin: number, weekend: boolean, shiftSet: 'long' | 'short', home: Home | null = null): Row[] {
+  const at = (rm: number) =>
+    home ? leaveMin + home.joinMin + withStops(driveMinAt(rm) - driveMinAt(home.rm)) : leaveMin + withStops(driveMinAt(rm));
   const rows: Row[] = [];
-  rows.push({ time: leaveMin, name: 'Leave Seattle', note: '', kind: 'place' });
+  rows.push({ time: leaveMin, name: home ? 'Leave home' : 'Leave Seattle', note: '', kind: 'place' });
+  if (home) rows.push({ time: leaveMin + home.joinMin, name: 'Get on I-5', note: describeWhere(home.rm, 'SB'), kind: 'place' });
   for (const h of plan.hotspots) {
+    if (home && h.rm < home.rm) continue;
     const t = at(h.rm);
     const st = hotspotStatus(h.rm, t, weekend, 'SB')!;
     rows.push({ time: t, name: h.name, note: st.hit ? st.label : st.label, kind: st.hit ? 'hot' : 'clear' });
@@ -295,7 +318,9 @@ export function southboundDay(leaveMin: number, weekend: boolean, shiftSet: 'lon
 
 // ---------- return planner ----------
 
-export function returnPlan(startRm: number, start: number) {
+export function returnPlan(startRm: number, start: number, homeAt: Home | null = null) {
+  // Leave I-5 at the home junction, then add the drive to the house.
+  const homeAdj = homeAt ? homeAt.joinMin - withStops(driveMinAt(homeAt.rm)) : 0;
   const day2Leave = parseHHMM(plan.return.day2Leave);
   const rise = parseHHMM(plan.daylight.sunrise), set = parseHHMM(plan.daylight.sunset);
   const dark = (t: number) => t % 1440 < rise || t % 1440 > set;
@@ -304,7 +329,7 @@ export function returnPlan(startRm: number, start: number) {
     .filter((o) => o.rm < startRm - 5)
     .map((o) => {
       const d1 = withStops(driveMinutes(startRm, o.rm));
-      const d2 = withStops(driveMinAt(o.rm));
+      const d2 = withStops(driveMinAt(o.rm)) + homeAdj;
       // When the summit is crossed: today if the town is north of it, else tomorrow.
       const passAt =
         startRm <= summit ? null
@@ -315,8 +340,8 @@ export function returnPlan(startRm: number, start: number) {
   const best = nights.reduce<(typeof nights)[number] | null>((b, n) => (!b || Math.abs(n.d1 - n.d2) < Math.abs(b.d1 - b.d2) ? n : b), null);
   // Coast hours in plan.json are driving only, so add the same stop allowance as I-5.
   const coast = plan.return.coast.map((c) => {
-    const d1 = withStops(c.day1Hours * 60), d2 = withStops((c.totalHours - c.day1Hours) * 60);
+    const d1 = withStops(c.day1Hours * 60), d2 = withStops((c.totalHours - c.day1Hours) * 60) + homeAdj;
     return { ...c, d1, d2, arrive: start + d1, home: day2Leave + d2 };
   });
-  return { nights, best, coast, through: start + withStops(driveMinAt(startRm)) };
+  return { nights, best, coast, through: start + withStops(driveMinAt(startRm)) + homeAdj };
 }
