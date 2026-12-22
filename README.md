@@ -20,7 +20,7 @@ check fails, nothing deploys and the last good version stays live.
 - `data/plan.json` — timing checkpoints, hotspots, driver swaps, gas plan,
   branches (I-205, coast), overnight towns, hotels. Route miles (`rm`) are
   southbound miles from downtown Seattle.
-- `data/stops.json` — 364 stops from OpenStreetMap (Overpass, 2026-12-12)
+- `data/stops.json` — stops from OpenStreetMap (Overpass, 2026-12-12 and 12-22)
   and Caltrans rest areas. Not checked on the ground; hours are not holiday hours.
 - `data/route.json` — simplified route line (OSRM), used to place a GPS fix.
 

@@ -104,4 +104,12 @@ describe('model', () => {
     const past = projectToRoute(42.33, -122.98);
     expect(beforeJoin(past.rm, true, 'SB')).toBe(false);
   });
+  it('has coffee and gas soon after Southcenter, with exits in order', () => {
+    const { join } = PlanSchema.parse(planJson);
+    const a = stopsAhead(join.rm, 'SB', 60).filter((x) => x.stop.exit && x.stop.rm < 57);
+    expect(a.some((x) => x.stop.kind === 'starbucks' && x.min < 10)).toBe(true);
+    expect(a.some((x) => x.stop.kind === 'gas' && x.min < 10)).toBe(true);
+    const nums = a.map((x) => parseInt(x.stop.exit!, 10));
+    expect(nums).toEqual([...nums].sort((x, y) => y - x));
+  });
 });

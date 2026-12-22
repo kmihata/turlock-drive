@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-22c",
+  "version": "2026-12-22d",
   "updated": "2026-12-22T08:00:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
@@ -121,6 +121,18 @@
     {
       "name": "Tacoma",
       "rm": 32
+    },
+    {
+      "name": "Lakewood",
+      "rm": 39
+    },
+    {
+      "name": "DuPont",
+      "rm": 47
+    },
+    {
+      "name": "Lacey",
+      "rm": 54
     },
     {
       "name": "Olympia",
