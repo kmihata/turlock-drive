@@ -1,0 +1,39 @@
+# Turlock drive
+
+A phone companion for the Seattle ↔ Turlock drive: south Sun Dec 27,
+2026, home starting Thu Dec 31, possibly overnight, arriving Fri Jan 1. It answers
+"what's in the next half hour or hour?" from stops researched before the trip.
+Google Maps does navigation, traffic and live time estimates; every stop has a
+Maps button that hands off to it.
+
+**Screens:** Next hour (by type or by time, gas on/off), All stops, Day plan
+(departure slider, hotspots, driver swaps), Tonight (overnight options heading
+home), Hotels, Where (location, picked town, printable backup).
+
+## Replanning from the road
+
+Edit `data/plan.json` on github.com or in the GitHub app and commit to `main`.
+The workflow checks the data, builds and deploys in about two minutes. Opening
+the app picks up the new version (the plan version shows top right). If the
+check fails, nothing deploys and the last good version stays live.
+
+- `data/plan.json` — timing checkpoints, hotspots, driver swaps, gas plan,
+  branches (I-205, coast), overnight towns, hotels. Route miles (`rm`) are
+  southbound miles from downtown Seattle.
+- `data/stops.json` — 364 stops from OpenStreetMap (Overpass, 2026-12-12)
+  and Caltrans rest areas. Not checked on the ground; hours are not holiday hours.
+- `data/route.json` — simplified route line (OSRM), used to place a GPS fix.
+
+**Kept out of this public repo:** exact home and Turlock addresses, travellers'
+names, booking confirmation numbers. A booking can be saved on the phone, where
+it stays.
+
+## Develop
+
+```
+npm install
+npm run dev      # http://localhost:5173/turlock-drive/
+npm run check    # typecheck, data tests, build
+```
+
+Data: © OpenStreetMap contributors (ODbL); Caltrans; OSRM.

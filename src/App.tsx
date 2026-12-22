@@ -1,0 +1,107 @@
+import { useEffect, useState } from 'react';
+import { plan } from './data';
+import { describeWhere, destination, fmtClock, milesToGo, nowMinOfDay } from './model';
+import { AllStops, DayPlan, Hotels, Print, Tonight, Where } from './Screens';
+import { NextHour } from './NextHour';
+import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
+
+const DEFAULTS: Settings = { dir: 'SB', window: 60, view: 'type', gas: false, shiftSet: 'long' };
+
+function statusText(status: string, ageMin: number, at: number | undefined) {
+  switch (status) {
+    case 'live':
+      return `Location live · updated ${new Date(at!).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`;
+    case 'stale':
+      return `Location ${Math.round(ageMin)} min old · updating`;
+    case 'manual':
+      return 'Location off · using the town you picked';
+    case 'waiting':
+      return 'Finding location…';
+    case 'denied':
+      return 'Location off · not allowed';
+    default:
+      return 'Location unavailable';
+  }
+}
+
+export function App() {
+  const [route] = useHashRoute();
+  const [saved, setSaved] = useStored<Settings>('settings', DEFAULTS);
+  const s: Settings = { ...DEFAULTS, ...saved };
+  const set = (p: Partial<Settings>) => setSaved({ ...s, ...p });
+  const [manual, setManual] = useStored<number | null>('manualRm', null);
+  const loc = useLocation(manual);
+  const online = useOnline();
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => tick((x) => x + 1), 30000);
+    return () => clearInterval(t);
+  }, []);
+
+  const here = loc.pos?.rm ?? null;
+  const [name, ...rest] = route.split('/');
+  const pill = loc.status === 'live' ? 'live' : loc.status === 'stale' || loc.status === 'manual' || loc.status === 'waiting' ? loc.status : 'off';
+  const st = statusText(loc.status, loc.ageMin, loc.pos?.at);
+
+  const needsHere = name === 'next' || name === 'all' || name === '';
+  let body;
+  if (needsHere && here == null) {
+    body = (
+      <div className="empty">
+        {loc.status === 'waiting' ? 'Waiting for a location fix. ' : 'No location. '}
+        The stop list needs to know where you are. <a href="#/where">Pick the nearest town</a> or allow location for this site.
+      </div>
+    );
+  } else if (name === 'all') body = <AllStops s={s} here={here!} />;
+  else if (name === 'day') body = <DayPlan s={s} set={set} />;
+  else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} />;
+  else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
+  else if (name === 'where')
+    body = <Where s={s} set={set} manual={manual} setManual={setManual} status={st} retry={loc.retry} />;
+  else if (name === 'print') body = <Print />;
+  else body = <NextHour s={s} set={set} here={here!} />;
+
+  const tab = name === 'all' || name === '' ? 'next' : name === 'hotels' ? 'tonight' : name === 'print' ? 'where' : name;
+
+  return (
+    <div className="app">
+      {name !== 'print' && (
+        <header className="top">
+          <div className="meta">
+            <span>{fmtClock(nowMinOfDay())}</span>
+            <span>{online ? '' : 'Offline · '}plan {plan.version}</span>
+          </div>
+          {here != null ? (
+            <div className="where">
+              I-5 {s.dir === 'SB' ? 'South' : 'North'} · {describeWhere(here, s.dir)}
+              <small>
+                {milesToGo(here, s.dir)} mi to {destination(s.dir)}
+                {loc.pos && loc.pos.offMi > 3 ? ` · off plan, ${Math.round(loc.pos.offMi)} mi from I-5` : ''}
+              </small>
+            </div>
+          ) : (
+            <div className="where">{s.dir === 'SB' ? 'To Turlock' : 'Heading home'}</div>
+          )}
+          <a className={`pill ${pill}`} href="#/where">
+            <span className="dot" />
+            {st}
+          </a>
+        </header>
+      )}
+      <main>
+        {loc.pos && loc.pos.offMi > 3 && needsHere && (
+          <div className="banner warn">
+            Off plan · {Math.round(loc.pos.offMi)} mi from I-5. Times assume you rejoin near mile {Math.round(loc.pos.rm)}. For other options on this road, ask R2.
+          </div>
+        )}
+        {body}
+      </main>
+      <nav className="tabs" aria-label="Screens">
+        <a href="#/next" aria-current={tab === 'next' ? 'page' : undefined}>Next hour</a>
+        <a href="#/day" aria-current={tab === 'day' ? 'page' : undefined}>Day plan</a>
+        <a href="#/tonight" aria-current={tab === 'tonight' ? 'page' : undefined}>Tonight</a>
+        <a href="#/where" aria-current={tab === 'where' ? 'page' : undefined}>Where</a>
+      </nav>
+    </div>
+  );
+}

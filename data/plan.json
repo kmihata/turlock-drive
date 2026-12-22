@@ -1,0 +1,761 @@
+{
+  "version": "2026-12-22a",
+  "updated": "2026-12-22T08:00:00-08:00",
+  "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
+  "timing": {
+    "stopMinutesPerDrivingHour": 7,
+    "checkpoints": [
+      {
+        "name": "Seattle",
+        "rm": 0,
+        "driveMin": 0
+      },
+      {
+        "name": "Olympia",
+        "rm": 63,
+        "driveMin": 60
+      },
+      {
+        "name": "Centralia",
+        "rm": 87,
+        "driveMin": 82
+      },
+      {
+        "name": "Kelso",
+        "rm": 126,
+        "driveMin": 118
+      },
+      {
+        "name": "Wilsonville",
+        "rm": 190,
+        "driveMin": 183
+      },
+      {
+        "name": "Albany",
+        "rm": 241,
+        "driveMin": 228
+      },
+      {
+        "name": "Cottage Grove",
+        "rm": 300,
+        "driveMin": 283
+      },
+      {
+        "name": "Roseburg",
+        "rm": 350,
+        "driveMin": 328
+      },
+      {
+        "name": "Grants Pass",
+        "rm": 418,
+        "driveMin": 390
+      },
+      {
+        "name": "Ashland",
+        "rm": 460,
+        "driveMin": 425
+      },
+      {
+        "name": "Yreka",
+        "rm": 496,
+        "driveMin": 470
+      },
+      {
+        "name": "Mt Shasta",
+        "rm": 532,
+        "driveMin": 502
+      },
+      {
+        "name": "Redding",
+        "rm": 594,
+        "driveMin": 557
+      },
+      {
+        "name": "Red Bluff",
+        "rm": 640,
+        "driveMin": 599
+      },
+      {
+        "name": "Williams",
+        "rm": 694,
+        "driveMin": 644
+      },
+      {
+        "name": "Sacramento",
+        "rm": 752,
+        "driveMin": 694
+      },
+      {
+        "name": "Lodi",
+        "rm": 797,
+        "driveMin": 739
+      },
+      {
+        "name": "Turlock",
+        "rm": 840,
+        "driveMin": 777
+      }
+    ]
+  },
+  "places": [
+    {
+      "name": "Seattle",
+      "rm": 0
+    },
+    {
+      "name": "Tacoma",
+      "rm": 32
+    },
+    {
+      "name": "Olympia",
+      "rm": 63
+    },
+    {
+      "name": "Centralia",
+      "rm": 87
+    },
+    {
+      "name": "Kelso",
+      "rm": 126
+    },
+    {
+      "name": "Vancouver",
+      "rm": 160
+    },
+    {
+      "name": "Portland",
+      "rm": 168
+    },
+    {
+      "name": "Wilsonville",
+      "rm": 190
+    },
+    {
+      "name": "Salem",
+      "rm": 220
+    },
+    {
+      "name": "Albany",
+      "rm": 241
+    },
+    {
+      "name": "Eugene",
+      "rm": 281
+    },
+    {
+      "name": "Cottage Grove",
+      "rm": 300
+    },
+    {
+      "name": "Roseburg",
+      "rm": 350
+    },
+    {
+      "name": "Canyonville",
+      "rm": 375
+    },
+    {
+      "name": "Grants Pass",
+      "rm": 417
+    },
+    {
+      "name": "Medford",
+      "rm": 445
+    },
+    {
+      "name": "Ashland",
+      "rm": 460
+    },
+    {
+      "name": "Siskiyou Summit",
+      "rm": 468
+    },
+    {
+      "name": "Yreka",
+      "rm": 496
+    },
+    {
+      "name": "Weed",
+      "rm": 524
+    },
+    {
+      "name": "Mt Shasta",
+      "rm": 532
+    },
+    {
+      "name": "Redding",
+      "rm": 594
+    },
+    {
+      "name": "Red Bluff",
+      "rm": 621
+    },
+    {
+      "name": "Willows",
+      "rm": 663
+    },
+    {
+      "name": "Williams",
+      "rm": 694
+    },
+    {
+      "name": "Sacramento",
+      "rm": 752
+    },
+    {
+      "name": "Lodi",
+      "rm": 787
+    },
+    {
+      "name": "Stockton",
+      "rm": 799
+    },
+    {
+      "name": "Manteca",
+      "rm": 814
+    },
+    {
+      "name": "Modesto",
+      "rm": 828
+    },
+    {
+      "name": "Turlock",
+      "rm": 840
+    }
+  ],
+  "hotspots": [
+    {
+      "name": "JBLM / DuPont",
+      "rm": 47,
+      "note": "Worst stretch in South Sound.",
+      "windows": [
+        {
+          "days": "weekday",
+          "from": "06:00",
+          "to": "09:00",
+          "dir": "SB",
+          "label": "morning traffic"
+        },
+        {
+          "days": "weekday",
+          "from": "15:00",
+          "to": "19:00",
+          "dir": "NB",
+          "label": "evening peak"
+        }
+      ]
+    },
+    {
+      "name": "Interstate Bridge, Portland",
+      "rm": 166,
+      "note": "ODOT peaks about 6:30–9 a.m. and 4–8 p.m.",
+      "windows": [
+        {
+          "days": "weekday",
+          "from": "06:30",
+          "to": "09:00",
+          "dir": "any",
+          "label": "commute peak"
+        },
+        {
+          "days": "weekday",
+          "from": "16:00",
+          "to": "20:00",
+          "dir": "any",
+          "label": "commute peak"
+        }
+      ]
+    },
+    {
+      "name": "Sacramento → Turlock (CA-99)",
+      "rm": 752,
+      "note": "Weekday peaks about 7–9 a.m. and 4–6:30 p.m.",
+      "windows": [
+        {
+          "days": "weekday",
+          "from": "07:00",
+          "to": "09:00",
+          "dir": "any",
+          "label": "commute peak"
+        },
+        {
+          "days": "weekday",
+          "from": "16:00",
+          "to": "18:30",
+          "dir": "any",
+          "label": "commute peak"
+        }
+      ]
+    }
+  ],
+  "daylight": {
+    "summitRm": 468,
+    "sunrise": "07:35",
+    "sunset": "16:45",
+    "valleySunset": "16:52"
+  },
+  "tripDays": [
+    {
+      "date": "2026-12-27",
+      "label": "Sun Dec 27",
+      "weekend": true
+    }
+  ],
+  "defaultTripDay": "2026-12-27",
+  "defaultLeave": "04:00",
+  "shifts": {
+    "long": {
+      "label": "3–4 h",
+      "SB": [
+        {
+          "name": "French Prairie rest area",
+          "rm": 192.4,
+          "why": "After Portland"
+        },
+        {
+          "name": "Grants Pass, exit 58",
+          "rm": 417,
+          "why": "Before the pass"
+        },
+        {
+          "name": "Redding, Costco exit 675",
+          "rm": 592,
+          "why": "After the pass, gas and coffee"
+        }
+      ],
+      "NB": [
+        {
+          "name": "H.S. Miles rest area / Red Bluff",
+          "rm": 615,
+          "why": "About 3.5 h from Turlock"
+        },
+        {
+          "name": "Santiam River rest area",
+          "rm": 233.2,
+          "why": "Day 2, about 3 h 40 from Medford"
+        }
+      ]
+    },
+    "short": {
+      "label": "2 h",
+      "SB": [
+        {
+          "name": "Toutle River rest area",
+          "rm": 111.2,
+          "why": "About 2 h"
+        },
+        {
+          "name": "French Prairie rest area",
+          "rm": 192.4,
+          "why": "After Portland"
+        },
+        {
+          "name": "Gettings Creek rest area",
+          "rm": 296.1,
+          "why": "South of Eugene"
+        },
+        {
+          "name": "Grants Pass, exit 58",
+          "rm": 417,
+          "why": "Before the pass"
+        },
+        {
+          "name": "Weed Airport rest area",
+          "rm": 517.6,
+          "why": "Over the pass"
+        },
+        {
+          "name": "Redding, Costco exit 675",
+          "rm": 592,
+          "why": "Gas and coffee"
+        },
+        {
+          "name": "Maxwell rest area",
+          "rm": 687.4,
+          "why": "Valley"
+        }
+      ],
+      "NB": [
+        {
+          "name": "Dunnigan rest area",
+          "rm": 714.1,
+          "why": "About 2 h"
+        },
+        {
+          "name": "H.S. Miles rest area / Red Bluff",
+          "rm": 615,
+          "why": ""
+        },
+        {
+          "name": "Weed Airport rest area",
+          "rm": 517.6,
+          "why": "Before the pass"
+        },
+        {
+          "name": "Manzanita rest area",
+          "rm": 411.3,
+          "why": ""
+        },
+        {
+          "name": "Gettings Creek rest area",
+          "rm": 296.1,
+          "why": ""
+        },
+        {
+          "name": "Santiam River rest area",
+          "rm": 233.2,
+          "why": ""
+        },
+        {
+          "name": "Toutle River rest area",
+          "rm": 111.2,
+          "why": ""
+        }
+      ]
+    }
+  },
+  "gasPlan": {
+    "SB": [
+      {
+        "name": "Medford or Ashland",
+        "rm": 452,
+        "why": "Fill in Oregon, about $1/gal less than California"
+      }
+    ],
+    "NB": [
+      {
+        "name": "Turlock Costco, exit 215",
+        "rm": 838,
+        "why": "Leave full"
+      },
+      {
+        "name": "Medford or Ashland",
+        "rm": 452,
+        "why": "Top up in Oregon"
+      }
+    ]
+  },
+  "branches": [
+    {
+      "id": "i205",
+      "name": "I-5 or I-205?",
+      "dir": "SB",
+      "rm": 158.6,
+      "rejoinRm": 185.7,
+      "planned": "Stay on I-5",
+      "alternate": "Take I-205 (exit 7, Salmon Creek)",
+      "note": "I-205 skips downtown Portland and the Interstate Bridge and rejoins at Tualatin. Compare both in Google Maps.",
+      "compare": "https://www.google.com/maps/dir/?api=1&destination=45.3700,-122.7500&travelmode=driving"
+    },
+    {
+      "id": "i205n",
+      "name": "I-5 or I-205?",
+      "dir": "NB",
+      "rm": 185.7,
+      "rejoinRm": 158.6,
+      "planned": "Stay on I-5",
+      "alternate": "Take I-205 (Tualatin, exit 288)",
+      "note": "Rejoins I-5 north of Vancouver at Salmon Creek.",
+      "compare": "https://www.google.com/maps/dir/?api=1&destination=45.7160,-122.6550&travelmode=driving"
+    },
+    {
+      "id": "coast",
+      "name": "Pass check: I-5 or the coast?",
+      "dir": "SB",
+      "rm": 417,
+      "rejoinRm": 694,
+      "planned": "I-5 over Siskiyou Summit",
+      "alternate": "US-199 to Crescent City, then US-101 south",
+      "note": "Coast adds about 3–3.5 h. US-199 itself can close for slides and snow. Decide here, at Grants Pass.",
+      "compare": "https://www.google.com/maps/dir/?api=1&destination=41.7558,-124.2026&travelmode=driving",
+      "links": [
+        {
+          "label": "TripCheck",
+          "url": "https://tripcheck.com/"
+        },
+        {
+          "label": "Caltrans QuickMap",
+          "url": "https://quickmap.dot.ca.gov/"
+        },
+        {
+          "label": "NWS Medford",
+          "url": "https://forecast.weather.gov/MapClick.php?lat=42.075&lon=-122.6"
+        }
+      ]
+    }
+  ],
+  "passLinks": [
+    {
+      "label": "TripCheck",
+      "url": "https://tripcheck.com/"
+    },
+    {
+      "label": "Caltrans QuickMap",
+      "url": "https://quickmap.dot.ca.gov/"
+    },
+    {
+      "label": "NWS Medford",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=42.075&lon=-122.6"
+    }
+  ],
+  "return": {
+    "overnights": [
+      {
+        "town": "Redding",
+        "rm": 594,
+        "side": "south of the pass"
+      },
+      {
+        "town": "Mt Shasta / Weed",
+        "rm": 532,
+        "side": "south of the pass"
+      },
+      {
+        "town": "Yreka",
+        "rm": 496,
+        "side": "south of the pass"
+      },
+      {
+        "town": "Ashland",
+        "rm": 460,
+        "side": "north of the pass"
+      },
+      {
+        "town": "Medford",
+        "rm": 445,
+        "side": "north of the pass"
+      },
+      {
+        "town": "Grants Pass",
+        "rm": 417,
+        "side": "north of the pass"
+      }
+    ],
+    "coast": [
+      {
+        "name": "Coast via US-101 and the redwoods",
+        "night": "Crescent City",
+        "day1Hours": 7.7,
+        "totalHours": 17.5,
+        "note": "Turlock → Santa Rosa → US-101 north. Decide before Sacramento.",
+        "town": "Crescent City"
+      },
+      {
+        "name": "Coast via Grants Pass and US-199",
+        "night": "Crescent City",
+        "day1Hours": 8.3,
+        "totalHours": 18,
+        "note": "I-5 to Grants Pass, then US-199 to the coast. US-199 after dark is slow and twisty.",
+        "town": "Crescent City"
+      }
+    ],
+    "date": "2026-12-31",
+    "label": "Thu Dec 31",
+    "homeLabel": "Fri Jan 1",
+    "defaultLeave": "10:00",
+    "day2Leave": "07:00"
+  },
+  "hotels": [
+    {
+      "town": "Redding",
+      "name": "Oxford Suites Redding",
+      "exit": "677",
+      "rate": "from $129 + tax",
+      "score": 8.6,
+      "cancelBy": "Dec 28",
+      "book": "https://www.booking.com/hotel/us/oxford-suites-redding.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Oxford Suites Redding CA"
+    },
+    {
+      "town": "Redding",
+      "name": "avid hotel Redding",
+      "exit": "677",
+      "rate": "from $83 + tax",
+      "score": 8.8,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/avid-hotel-redding-by-ihg.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "avid hotel Redding CA"
+    },
+    {
+      "town": "Redding",
+      "name": "Fairfield Inn & Suites Redding",
+      "exit": "",
+      "rate": "from $116 + tax",
+      "score": 8.2,
+      "cancelBy": "Dec 28",
+      "book": "https://www.booking.com/hotel/us/fairfield-inn-redding.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Fairfield Inn & Suites Redding CA"
+    },
+    {
+      "town": "Mt Shasta / Weed",
+      "name": "Comfort Inn Mount Shasta Area, Weed",
+      "exit": "745",
+      "rate": "from $132 + tax",
+      "score": 8.0,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/comfort-inn-central-weed.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Comfort Inn Mount Shasta Area, Weed CA"
+    },
+    {
+      "town": "Mt Shasta / Weed",
+      "name": "Best Western Plus Tree House",
+      "exit": "738",
+      "rate": "from $209 + tax",
+      "score": 8.0,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/best-western-plus-tree-house-inn.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Best Western Plus Tree House CA"
+    },
+    {
+      "town": "Yreka",
+      "name": "Super 8 by Wyndham Yreka",
+      "exit": "",
+      "rate": "from $81 + tax",
+      "score": 8.0,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/super-8-yreka.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Super 8 by Wyndham Yreka CA"
+    },
+    {
+      "town": "Yreka",
+      "name": "Best Western Miners Inn",
+      "exit": "775",
+      "rate": "from $109 + tax",
+      "score": 7.1,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/best-western-miners-inn-yreka.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Best Western Miners Inn CA"
+    },
+    {
+      "town": "Ashland",
+      "name": "Stratford Inn",
+      "exit": "",
+      "rate": "from $125 + tax",
+      "score": 8.6,
+      "cancelBy": "Dec 28",
+      "book": "https://www.booking.com/hotel/us/stratford-inn.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Stratford Inn OR"
+    },
+    {
+      "town": "Ashland",
+      "name": "Best Western Windsor Inn",
+      "exit": "14",
+      "rate": "from $126 + tax",
+      "score": 8.3,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/best-western-windsor-inn-ashland.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Best Western Windsor Inn OR"
+    },
+    {
+      "town": "Ashland",
+      "name": "Comfort Inn & Suites Ashland",
+      "exit": "19",
+      "rate": "from $106 + tax",
+      "score": 8.4,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/inn-and-suites-ashland.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Comfort Inn & Suites Ashland OR"
+    },
+    {
+      "town": "Medford",
+      "name": "Holiday Inn Express & Suites Medford",
+      "exit": "27",
+      "rate": "from $114 + tax",
+      "score": 8.8,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/holiday-inn-express-suites-medford.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Holiday Inn Express & Suites Medford OR"
+    },
+    {
+      "town": "Medford",
+      "name": "SpringHill Suites Medford",
+      "exit": "27",
+      "rate": "from $139 + tax",
+      "score": 8.8,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/springhill-suites-medford.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "SpringHill Suites Medford OR"
+    },
+    {
+      "town": "Medford",
+      "name": "Comfort Inn Medford South",
+      "exit": "27",
+      "rate": "from $89 + tax",
+      "score": 8.4,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/comfort-inn-south-medford.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Comfort Inn Medford South OR"
+    },
+    {
+      "town": "Medford",
+      "name": "Hampton Inn Medford",
+      "exit": "30",
+      "rate": "from $119 + tax",
+      "score": 8.3,
+      "cancelBy": "Dec 30",
+      "book": "https://www.booking.com/hotel/us/hampton-inn-medford.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Hampton Inn Medford OR"
+    },
+    {
+      "town": "Grants Pass",
+      "name": "Hampton Inn & Suites Grants Pass",
+      "exit": "58",
+      "rate": "from $130 + tax",
+      "score": 9.0,
+      "cancelBy": "Dec 30",
+      "book": "https://www.booking.com/hotel/us/hampton-inn-suites-grants-pass.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Hampton Inn & Suites Grants Pass OR"
+    },
+    {
+      "town": "Grants Pass",
+      "name": "La Quinta Grants Pass",
+      "exit": "58",
+      "rate": "from $116 + tax",
+      "score": 8.8,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/la-quinta-inn-and-suites-grants-pass.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "La Quinta Grants Pass OR"
+    },
+    {
+      "town": "Grants Pass",
+      "name": "Holiday Inn Express Grants Pass",
+      "exit": "55",
+      "rate": "from $101 + tax",
+      "score": 8.5,
+      "cancelBy": "Dec 30, 4 p.m.",
+      "book": "https://www.booking.com/hotel/us/grants-pass-105-north-east-agness-avenue.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Holiday Inn Express Grants Pass OR"
+    },
+    {
+      "town": "Crescent City",
+      "name": "Oceanview Inn and Suites",
+      "exit": "",
+      "rate": "from $115 + tax",
+      "score": 8.5,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/oceanview-inn-and-suites.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Oceanview Inn and Suites CA"
+    },
+    {
+      "town": "Crescent City",
+      "name": "Lighthouse Inn",
+      "exit": "",
+      "rate": "from $108 + tax",
+      "score": 8.3,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/lighthouse-inn-crescent-city.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Lighthouse Inn CA"
+    },
+    {
+      "town": "Crescent City",
+      "name": "Curly Redwood Lodge",
+      "exit": "",
+      "rate": "from $77 + tax",
+      "score": 8.0,
+      "cancelBy": "Dec 29",
+      "book": "https://www.booking.com/hotel/us/curly-redwood-lodge.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1",
+      "query": "Curly Redwood Lodge CA"
+    }
+  ],
+  "hotelsChecked": "2026-12-15"
+}
