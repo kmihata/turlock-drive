@@ -1333,6 +1333,19 @@
   },
   {
    "kind": "gas",
+   "name": "Space Age, exit 52",
+   "brand": "Space Age travel center: gas, coffee counter, A&W",
+   "state": "WA",
+   "lat": 46.3247,
+   "lon": -122.9122,
+   "exit": "52",
+   "rm": 113.03,
+   "off": 0.2,
+   "source": "Added 2026-12-26 as the planned first stop; position approximate at exit 52, hours not checked",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=Space+Age+9515+Old+Pacific+Hwy+N+Castle+Rock+WA&travelmode=driving"
+  },
+  {
+   "kind": "gas",
    "name": "Gas cluster, exit 49",
    "brand": "CFN, Chevron, Gasco, Pacific Pride, Shell",
    "state": "WA",
