@@ -46,6 +46,9 @@ header.top {
 .meta { font-size: 13px; color: var(--dim); display: flex; justify-content: space-between; gap: 8px; }
 .where { font-size: 18px; font-weight: 700; }
 .where small { display: block; font-size: 14px; font-weight: 400; color: var(--dim); }
+.eta { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.eta span { font-weight: 400; color: var(--dim); }
+.eta .late { color: var(--amber); }
 
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; border-radius: 999px; padding: 3px 10px; width: fit-content; border: 0; text-decoration: none; }
 .pill .dot { width: 8px; height: 8px; border-radius: 4px; background: currentColor; }

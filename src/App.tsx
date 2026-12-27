@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { plan } from './data';
-import { beforeJoin, describeWhere, destination, estimateJoinMin, fmtClock, isOffRoute, milesToGo, milesToJoin, nowMinOfDay, type Home } from './model';
+import { beforeJoin, behindText, describeWhere, destination, estimateJoinMin, fmtClock, isOffRoute, liveArrival, milesToGo, milesToJoin, minSince, nowMinOfDay, parseHHMM, type Home } from './model';
 import { AllStops, DayPlan, Hotels, Print, Tonight, Where } from './Screens';
 import { NextHour } from './NextHour';
 import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
@@ -32,6 +32,7 @@ export function App() {
   const [manual, setManual] = useStored<number | null>('manualRm', null);
   const [savedMin, setJoinMin] = useStored<number | null>('joinMin', null);
   const home: Home = { rm: plan.join.rm, joinMin: savedMin ?? plan.join.defaultMin };
+  const [leave, setLeave] = useStored('leave', parseHHMM(plan.defaultLeave));
   const loc = useLocation(manual);
   const online = useOnline();
   const [, tick] = useState(0);
@@ -50,6 +51,8 @@ export function App() {
   const est = estimateJoinMin(joinMi);
   // Trust the saved minutes at home; once clearly on the way, use distance.
   const joinMin = savedMin != null && est >= savedMin * 0.7 ? savedMin : est;
+  // Timed from the location fix, so an old fix does not make us look late.
+  const live = pos && s.dir === 'SB' ? liveArrival(here!, minSince(plan.defaultTripDay, pos.at), leave, home, joining ? joinMin : null) : null;
   const [name, ...rest] = route.split('/');
   const pill = loc.status === 'live' ? 'live' : loc.status === 'stale' || loc.status === 'manual' || loc.status === 'waiting' ? loc.status : 'off';
   const st = statusText(loc.status, loc.ageMin, loc.pos?.at);
@@ -64,7 +67,7 @@ export function App() {
       </div>
     );
   } else if (name === 'all') body = <AllStops s={s} here={here!} />;
-  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} />;
+  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} leave={leave} setLeave={setLeave} />;
   else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} home={home} />;
   else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
   else if (name === 'where')
@@ -88,6 +91,11 @@ export function App() {
               <small>
                 {joining ? `${plan.join.via} to I-5 at ${plan.join.name}, ${Math.round(joinMi)} mi away` : off ? `I-5 is ${pos!.offMi.toFixed(1)} mi away, ${describeWhere(here, s.dir)}` : `${milesToGo(here, s.dir)} mi to ${destination(s.dir)}`}
               </small>
+              {live && (
+                <div className="eta">
+                  Turlock about {fmtClock(live.eta)} <span className={live.behind > 5 ? 'late' : ''}>· {behindText(live.behind)}</span>
+                </div>
+              )}
             </div>
           ) : (
             <div className="where">{s.dir === 'SB' ? 'To Turlock' : 'Heading home'}</div>

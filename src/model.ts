@@ -258,6 +258,31 @@ export const beforeJoin = (rm: number, off: boolean, dir: Dir) => off && dir ===
 /** Off the freeway, allowing for a poor GPS fix. */
 export const isOffRoute = (offMi: number, accuracyM = 0) => offMi > Math.max(0.3, accuracyM / 1609);
 
+// ---------- live arrival, southbound trip day ----------
+
+/** Minutes from midnight at the start of `date` (local) to a moment. */
+export const minSince = (date: string, atMs: number) => (atMs - new Date(`${date}T00:00:00`).getTime()) / 60000;
+
+/**
+ * Turlock arrival from where we are now, with the usual stop allowance on the
+ * miles left, and how far that is behind (+) or ahead (-) of the day plan.
+ * `toJoin` is minutes to the junction, or null once on the route. Returns null
+ * when there is nothing useful to say: another day, not left yet, or arrived.
+ */
+export function liveArrival(rm: number, now: number, leave: number, home: Home, toJoin: number | null) {
+  const end = cps[cps.length - 1].rm;
+  if (now < 0 || now > 1800 || rm >= end - 1) return null;
+  if (toJoin != null && now < leave) return null;
+  const from = toJoin != null ? home.rm : rm;
+  const eta = now + (toJoin ?? 0) + withStops(driveMinutes(from, end));
+  const planned = leave + home.joinMin + withStops(driveMinutes(home.rm, end));
+  return { eta, behind: Math.round(eta - planned) };
+}
+
+/** Within 5 minutes counts as on plan: the estimate is no finer than that. */
+export const behindText = (min: number) =>
+  Math.abs(min) <= 5 ? 'on plan' : `${fmtDur(Math.abs(min))} ${min > 0 ? 'behind' : 'ahead of'} plan`;
+
 // ---------- day plan ----------
 
 export interface Row {

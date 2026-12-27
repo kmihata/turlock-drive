@@ -106,9 +106,8 @@ function HomeStart({ home, setJoinMin, pos }: { home: Home; setJoinMin: (m: numb
   );
 }
 
-export function DayPlan({ s, set, home, setJoinMin, pos }: { s: Settings; set: (p: Partial<Settings>) => void; home: Home; setJoinMin: (m: number) => void; pos: Position | null }) {
+export function DayPlan({ s, set, home, setJoinMin, pos, leave, setLeave }: { s: Settings; set: (p: Partial<Settings>) => void; home: Home; setJoinMin: (m: number) => void; pos: Position | null; leave: number; setLeave: (m: number) => void }) {
   const [day, setDay] = useStored('tripDay', plan.defaultTripDay);
-  const [leave, setLeave] = useStored('leave', parseHHMM(plan.defaultLeave));
   const d = plan.tripDays.find((x) => x.date === day) ?? plan.tripDays[0];
   const rows = southboundDay(leave, d.weekend, s.shiftSet, home);
   const arrive = rows[rows.length - 1];
@@ -121,7 +120,7 @@ export function DayPlan({ s, set, home, setJoinMin, pos }: { s: Settings; set: (
         <input type="range" min={120} max={480} step={15} value={leave} onChange={(e) => setLeave(Number(e.target.value))} />
       </label>
       <div className="banner info">
-        Arrive Turlock about <b>{fmtClock(arrive.time)}</b> · {fmtHours(arrive.time - leave)} with stops
+        Plan: arrive Turlock about <b>{fmtClock(arrive.time)}</b> · {fmtHours(arrive.time - leave)} with stops
       </div>
       <div className="row">
         <span style={{ color: 'var(--dim)', fontSize: 14 }}>Shifts</span>

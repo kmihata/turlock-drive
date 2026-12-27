@@ -3,7 +3,7 @@ import planJson from '../data/plan.json';
 import stopsJson from '../data/stops.json';
 import routeJson from '../data/route.json';
 import { PlanSchema, RouteSchema, StopsSchema } from './data';
-import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops, beforeJoin, milesToJoin } from './model';
+import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops, beforeJoin, milesToJoin, liveArrival, behindText } from './model';
 
 // CI runs this before every deploy: a bad edit to data/*.json fails here and
 // the last good version stays live.
@@ -111,5 +111,22 @@ describe('model', () => {
     expect(a.some((x) => x.stop.kind === 'gas' && x.min < 10)).toBe(true);
     const nums = a.map((x) => parseInt(x.stop.exit!, 10));
     expect(nums).toEqual([...nums].sort((x, y) => y - x));
+  });
+  it('updates the Turlock arrival from where we are', () => {
+    const home = { rm: 11.36, joinMin: 30 };
+    const rows = southboundDay(240, true, 'long', home);
+    const planned = rows[rows.length - 1].time;
+    const at = (rm: number) => 270 + withStops(driveMinutes(home.rm, rm));
+    // At home at leave time, and on schedule at Medford: matches the day plan.
+    expect(liveArrival(11.36, 240, 240, home, 30)!.eta).toBeCloseTo(planned, 0);
+    const medford = liveArrival(441, at(441), 240, home, null)!;
+    expect(medford.eta).toBeCloseTo(planned, 0);
+    expect(behindText(medford.behind)).toBe('on plan');
+    expect(behindText(liveArrival(441, at(441) + 35, 240, home, null)!.behind)).toBe('35 min behind plan');
+    expect(behindText(liveArrival(441, at(441) - 20, 240, home, null)!.behind)).toBe('20 min ahead of plan');
+    // Nothing to say the night before, before leaving, or once there.
+    expect(liveArrival(11.36, -100, 240, home, 30)).toBeNull();
+    expect(liveArrival(11.36, 200, 240, home, 30)).toBeNull();
+    expect(liveArrival(839.8, 1130, 240, home, null)).toBeNull();
   });
 });
