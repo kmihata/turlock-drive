@@ -4,6 +4,7 @@ import stopsJson from '../data/stops.json';
 import routeJson from '../data/route.json';
 import { PlanSchema, RouteSchema, StopsSchema } from './data';
 import { driveMinAt, driveMinutes, projectToRoute, stopsAhead, gapAfter, southboundDay, parseHHMM, returnPlan, isOffRoute, estimateJoinMin, withStops, beforeJoin, milesToJoin, liveArrival, behindText } from './model';
+import { coast, coastAhead, coastFamily, coastMinAt, COAST_MI, onCoast, projectToCoast } from './coast';
 
 // CI runs this before every deploy: a bad edit to data/*.json fails here and
 // the last good version stays live.
@@ -128,5 +129,40 @@ describe('model', () => {
     expect(liveArrival(11.36, -100, 240, home, 30)).toBeNull();
     expect(liveArrival(11.36, 200, 240, home, 30)).toBeNull();
     expect(liveArrival(839.8, 1130, 240, home, null)).toBeNull();
+  });
+});
+
+describe('coast way home', () => {
+  const town = (n: string) => coast.towns.find((t) => t.name === n)!.mi;
+  it('runs from Turlock by US-101 and US-199 to Grants Pass', () => {
+    expect(COAST_MI).toBeGreaterThan(500);
+    expect(Math.abs(projectToCoast(41.7558, -124.2026).mi - town('Crescent City'))).toBeLessThan(2);
+    expect(Math.abs(projectToCoast(42.163, -123.648).mi - town('Cave Junction'))).toBeLessThan(2);
+    const h = coastMinAt(town('Crescent City')) / 60;
+    expect(h).toBeGreaterThan(7.5);
+    expect(h).toBeLessThan(9.5);
+    for (let i = 1; i < coast.points.length; i++) {
+      expect(coast.points[i][2]).toBeGreaterThanOrEqual(coast.points[i - 1][2]);
+      expect(coast.points[i][3]).toBeGreaterThanOrEqual(coast.points[i - 1][3]);
+    }
+  });
+  it('has coffee, gas and a rest area on both halves', () => {
+    const cc = town('Crescent City');
+    for (const f of ['coffee', 'gas', 'rest'] as const) {
+      expect(coast.stops.some((s) => coastFamily(s) === f && s.mi < cc - 5), f).toBe(true);
+      expect(coast.stops.some((s) => coastFamily(s) === f && s.mi > cc + 5), f).toBe(true);
+    }
+  });
+  it('lists only stops ahead, in driving order', () => {
+    const a = coastAhead(town('Willits'), 120, 'all');
+    expect(a.length).toBeGreaterThan(3);
+    expect(a.every((x) => x.stop.mi > town('Willits') - 0.5 && x.min <= 120)).toBe(true);
+    expect(a.map((x) => x.stop.mi)).toEqual(a.map((x) => x.stop.mi).sort((x, y) => x - y));
+  });
+  it('tells the coast from I-5', () => {
+    const at = (la: number, lo: number) => onCoast(projectToCoast(la, lo).offMi, projectToRoute(la, lo).offMi);
+    expect(at(40.8, -124.16)).toBe(true); // Eureka
+    expect(at(42.33, -122.88)).toBe(false); // Medford
+    expect(at(37.797, -121.216)).toBe(false); // Manteca, on both
   });
 });

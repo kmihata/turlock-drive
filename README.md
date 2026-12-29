@@ -8,7 +8,7 @@ Maps button that hands off to it.
 
 **Screens:** Next hour (by type or by time, gas on/off), All stops, Day plan
 (departure slider, hotspots, driver swaps), Tonight (overnight options heading
-home), Hotels, Where (location, picked town, printable backup).
+home), Coast (US-101 and US-199 stops, Turlock to Grants Pass), Hotels, Where (location, picked town, printable backup).
 
 ## Replanning from the road
 
@@ -22,6 +22,8 @@ check fails, nothing deploys and the last good version stays live.
   southbound miles from downtown Seattle.
 - `data/stops.json` — stops from OpenStreetMap (Overpass, 2026-12-12 and 12-22)
   and Caltrans rest areas. Not checked on the ground; hours are not holiday hours.
+- `data/coast.json` — the coast way home: route line with minutes, towns, stops,
+  and dated road notes (`roads`). Its miles (`mi`) count from Turlock.
 - `data/route.json` — simplified route line (OSRM), used to place a GPS fix.
 
 **Kept out of this public repo:** exact home and Turlock addresses, travellers'

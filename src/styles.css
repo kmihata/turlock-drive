@@ -166,3 +166,5 @@ nav.tabs a[aria-current='page'] { color: var(--amber); font-weight: 700; }
 }
 .print table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .print td, .print th { border-bottom: 1px solid var(--line); padding: 4px; text-align: left; vertical-align: top; }
+
+.coast .listrow .k { width: 64px; }

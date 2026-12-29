@@ -3,6 +3,8 @@ import { plan } from './data';
 import { beforeJoin, behindText, describeWhere, destination, estimateJoinMin, fmtClock, isOffRoute, liveArrival, milesToGo, milesToJoin, minSince, nowMinOfDay, parseHHMM, type Home } from './model';
 import { AllStops, DayPlan, Hotels, Print, Tonight, Where } from './Screens';
 import { NextHour } from './NextHour';
+import { Coast } from './Coast';
+import { nearestCoastTown, onCoast, projectToCoast } from './coast';
 import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
 
 const DEFAULTS: Settings = { dir: 'SB', window: 60, view: 'type', gas: false, shiftSet: 'long' };
@@ -57,6 +59,11 @@ export function App() {
   const pill = loc.status === 'live' ? 'live' : loc.status === 'stale' || loc.status === 'manual' || loc.status === 'waiting' ? loc.status : 'off';
   const st = statusText(loc.status, loc.ageMin, loc.pos?.at);
 
+  // Where we are on the coast way home, when GPS puts us near it.
+  const cp = pos?.source === 'gps' && pos.lat != null ? projectToCoast(pos.lat, pos.lon!) : null;
+  const coastMi = cp && cp.offMi < 5 ? cp.mi : null;
+  const coasting = cp != null && onCoast(cp.offMi, pos!.offMi);
+
   const needsHere = name === 'next' || name === 'all' || name === '';
   let body;
   if (needsHere && here == null) {
@@ -66,7 +73,9 @@ export function App() {
         The stop list needs to know where you are. <a href="#/where">Pick the nearest town</a> or allow location for this site.
       </div>
     );
-  } else if (name === 'all') body = <AllStops s={s} here={here!} />;
+  } else if (needsHere && coasting) body = <div className="empty">This list covers I-5, which is {Math.round(pos!.offMi)} mi away.</div>;
+  else if (name === 'coast') body = <Coast gpsMi={coastMi} />;
+  else if (name === 'all') body = <AllStops s={s} here={here!} />;
   else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} leave={leave} setLeave={setLeave} />;
   else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} home={home} />;
   else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
@@ -85,7 +94,12 @@ export function App() {
             <span>{fmtClock(nowMinOfDay())}</span>
             <span>{online ? '' : 'Offline · '}plan {plan.version}</span>
           </div>
-          {here != null ? (
+          {name === 'coast' ? (
+            <div className="where">
+              Coast way home
+              <small>{coastMi != null ? `Near ${nearestCoastTown(coastMi)} · US-101, then US-199` : 'Turlock to Grants Pass by US-101 and US-199'}</small>
+            </div>
+          ) : here != null ? (
             <div className="where">
               {joining ? 'Not on I-5 yet' : off ? 'Off I-5' : `I-5 ${s.dir === 'SB' ? 'South' : 'North'} · ${describeWhere(here, s.dir)}`}
               <small>
@@ -112,7 +126,10 @@ export function App() {
             Times below start at {plan.join.name}. Add about {joinMin} min to get there.
           </div>
         )}
-        {loc.pos && loc.pos.offMi > 3 && !joining && needsHere && (
+        {coasting && needsHere && (
+          <a className="btn amber" href="#/coast">You're on the coast route: show coast stops</a>
+        )}
+        {loc.pos && loc.pos.offMi > 3 && !joining && !coasting && needsHere && (
           <div className="banner warn">
             Off plan · {Math.round(loc.pos.offMi)} mi from I-5. Times assume you rejoin near mile {Math.round(loc.pos.rm)}. For other options on this road, ask R2.
           </div>
@@ -123,6 +140,7 @@ export function App() {
         <a href="#/next" aria-current={tab === 'next' ? 'page' : undefined}>Next hour</a>
         <a href="#/day" aria-current={tab === 'day' ? 'page' : undefined}>Day plan</a>
         <a href="#/tonight" aria-current={tab === 'tonight' ? 'page' : undefined}>Tonight</a>
+        <a href="#/coast" aria-current={tab === 'coast' ? 'page' : undefined}>Coast</a>
         <a href="#/where" aria-current={tab === 'where' ? 'page' : undefined}>Where</a>
       </nav>
     </div>

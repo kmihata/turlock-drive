@@ -202,6 +202,7 @@ export function Tonight({ here, dir, home }: { here: number; dir: Dir; home: Hom
       </section>
       <section className="fam">
         <h2>COAST, TWO DAYS</h2>
+        <a className="btn ghost" href="#/coast">Coffee, rest and gas on the coast route</a>
         {coast.map((c) => (
           <a className="night" key={c.name} href={`#/hotels/${encodeURIComponent(c.town)}`}>
             <span className="when">
