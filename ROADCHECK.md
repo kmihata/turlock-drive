@@ -39,13 +39,13 @@ A source that failed to load is unknown, not green. Use QuickMap or call 511.
 ## Car
 
 All-weather traction tires, plus tire socks carried in the car. No metal chains.
-Drivetrain not confirmed: assume two-wheel drive until told otherwise.
+The car is all-wheel drive and under 6,000 lb.
 
-| Caltrans says | AWD or 4WD | Two-wheel drive |
-|---|---|---|
-| "Chains or snow tires are required" (R-1) | YELLOW: tires count, socks carried | YELLOW: same |
-| "Required on all vehicles except 4-wheel-drive with snow tires" (R-2) | YELLOW: same | RED: would mean driving on the socks |
-| "Required on all vehicles" (R-3) | RED | RED |
+| Caltrans says | Rating |
+|---|---|
+| "Chains or snow tires are required" (R-1) | YELLOW: tires count, socks carried |
+| "Required on all vehicles except 4-wheel-drive with snow tires" (R-2) | YELLOW: same |
+| "Required on all vehicles" (R-3) | RED |
 
 Caltrans counts M+S marked tires with at least 6/32 in of tread as snow tires, and
 requires a traction device in the car even then. It accepts "traction devices", not
