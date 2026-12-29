@@ -28,6 +28,12 @@ export const CoastSchema = z.object({
   checked: z.string(),
   towns: z.array(z.object({ name: z.string(), mi: z.number() })).min(2),
   roads: z.object({ checked: z.string(), items: z.array(z.string()), links: z.array(z.object({ label: z.string(), url: z.string().url() })) }),
+  choice: z.object({
+    routes: z.array(z.object({ name: z.string(), good: z.string(), bad: z.string() })),
+    rules: z.array(z.string()),
+  }),
+  // Stops on CA-299, the backup from Redding to US-101 at Arcata.
+  backup: z.array(z.object({ kind: StopKind, name: z.string(), town: z.string(), detail: z.string(), maps: z.string().url() })),
   // [lat, lon, miles from Turlock, drive minutes from Turlock]
   points: z.array(z.tuple([z.number(), z.number(), z.number(), z.number()])).min(100),
   stops: z.array(CoastStop).min(1),
@@ -73,7 +79,7 @@ export interface CoastAhead {
   gap: number; // miles to the next stop of the same kind of thing
 }
 
-export const coastFamily = (s: CoastStopT): Family => (s.kind === 'gas' ? 'gas' : s.kind === 'rest' ? 'rest' : 'coffee');
+export const coastFamily = (s: Pick<CoastStopT, 'kind'>): Family => (s.kind === 'gas' ? 'gas' : s.kind === 'rest' ? 'rest' : 'coffee');
 
 /** Stops ahead within a number of drive minutes, in the order we reach them. */
 export function coastAhead(here: number, windowMin: number, show: 'all' | Family): CoastAhead[] {

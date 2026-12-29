@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-29d",
-  "updated": "2026-12-29T10:45:00-08:00",
+  "version": "2026-12-29e",
+  "updated": "2026-12-29T15:04:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
     "stopMinutesPerDrivingHour": 7,
@@ -570,7 +570,7 @@
         "night": "Crescent City",
         "day1Hours": 8.3,
         "totalHours": 16.5,
-        "note": "I-5 to Williams, CA-20 past Clear Lake, US-101 to Crescent City. Choose coast or I-5 at Williams. Day 2: US-199 to Grants Pass, then I-5.",
+        "note": "I-5 to Williams, CA-20 past Clear Lake, US-101 to Crescent City. Backup: CA-299 from Redding. See Coast for how to choose. Day 2: US-199 to Grants Pass, then I-5.",
         "town": "Crescent City"
       },
       {

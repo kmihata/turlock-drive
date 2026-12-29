@@ -67,6 +67,34 @@ export function Coast({ gpsMi }: { gpsMi: number | null }) {
           ))}
         </div>
       </details>
+      <details className="branch">
+        <summary><b>Which way on Thursday?</b></summary>
+        {coast.choice.routes.map((r) => (
+          <p key={r.name} style={{ margin: '8px 0', fontSize: 14 }}>
+            <b>{r.name}</b><br />
+            For: {r.good}.<br />
+            Against: {r.bad}.
+          </p>
+        ))}
+        <ol style={{ margin: '8px 0', paddingLeft: 20, fontSize: 14 }}>
+          {coast.choice.rules.map((x) => <li key={x}>{x}</li>)}
+        </ol>
+      </details>
+      <details className="branch">
+        <summary><b>Backup stops: CA-299</b> · Redding to Arcata</summary>
+        <div className="exitgroup coast">
+          {coast.backup.filter((b) => show === 'all' || coastFamily(b) === show).map((b) => (
+            <div className="listrow" key={b.maps}>
+              <span className="k"><Tag fam={coastFamily(b)} /></span>
+              <span className="t">
+                <b>{b.name}</b>
+                <span>{b.town} · {b.detail}</span>
+              </span>
+              <MapsButton href={b.maps} label={b.name} />
+            </div>
+          ))}
+        </div>
+      </details>
       {groups.length === 0 && <div className="empty">Nothing of this kind in that time. Try a longer distance ahead.</div>}
       {groups.map((g) => (
         <div className="exitgroup coast" key={g.town + g.items[0].stop.mi}>

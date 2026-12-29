@@ -40,3 +40,5 @@ npm run check    # typecheck, data tests, build
 ```
 
 Data: © OpenStreetMap contributors (ODbL); Caltrans; OSRM.
+
+**Road check:** `ROADCHECK.md` has the rules for choosing the way home; `scripts/roadcheck.py` prints live conditions to judge against them.

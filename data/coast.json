@@ -136,19 +136,23 @@
   }
  ],
  "roads": {
-  "checked": "Tue Dec 29, 10 a.m.",
+  "checked": "Tue Dec 29, 3 p.m.",
   "items": [
-   "CA-20, US-101 and US-199 were open. CA-20 had one-way traffic control in Colusa, east of this route.",
-   "Flood Watch through early Fri Jan 1 for Lake and Mendocino counties, with a higher risk of slides on CA-20 and US-101. Another covers the Sacramento Valley through Fri night.",
+   "CA-20, US-101, US-199 and CA-299 were open, with no closures listed on this trip.",
+   "Flood Watch until 4 a.m. Fri for Lake and Mendocino counties, with a higher risk of slides on CA-20 and US-101. The Humboldt watch ends Wed 4 p.m.",
    "US-101 is down to one northbound lane in spots near Leggett and in southern Humboldt.",
-   "US-101 just south of Crescent City closed in the Dec 20 storm and reopened, and could close again.",
-   "US-199 has one-way traffic control near the Middle Fork Smith River bridge: about 10 min.",
-   "Forecast for Thu Dec 31: rain all day, and rain mixed with snow on US-199."
+   "CA-299 summit: 2 to 4 inches of snow forecast Wed night, then under an inch Thu, mixed with rain after 10 a.m.",
+   "I-5 from Dunsmuir to Weed: winter storm warning until 4 a.m. Fri, 1 to 2 feet of snow. Chains or snow tires required near Mt Shasta.",
+   "US-199 has one-way traffic control near the Middle Fork Smith River: about 10 min. Rain and snow mixed Fri."
   ],
   "links": [
    {
     "label": "Caltrans CA-20",
     "url": "https://roads.dot.ca.gov/?roadnumber=20"
+   },
+   {
+    "label": "Caltrans CA-299",
+    "url": "https://roads.dot.ca.gov/?roadnumber=299"
    },
    {
     "label": "Caltrans US-101",
@@ -4565,6 +4569,107 @@
    "source": "OpenStreetMap 2026-12-12",
    "maps": "https://www.google.com/maps/dir/?api=1&destination=42.43861,-123.28376&travelmode=driving",
    "brand": "Arco, CFN, Fred Meyer"
+  }
+ ],
+ "choice": {
+  "routes": [
+   {
+    "name": "First choice: CA-20 from Williams",
+    "good": "No snowy summit, more towns",
+    "bad": "Flooding, slides, one-lane spots"
+   },
+   {
+    "name": "Backup: CA-299 from Redding",
+    "good": "Skips Clear Lake, Mendocino and southern Humboldt. About the same drive time",
+    "bad": "3,200 ft summit with snow, slides, few services. Carry chains"
+   }
+  ],
+  "rules": [
+   "US-101 closed or flooded between Arcata and Crescent City: wait a day. Both routes use it.",
+   "CA-20 and US-101 open to Arcata: take CA-20.",
+   "Either one closed, under a Flood Warning, or over an hour of delays: stay on I-5 to Redding for CA-299.",
+   "CA-299 is out too if it is closed, or needs chains and you have none. Then wait a day.",
+   "Do not take I-5 past Redding while the winter storm warning or chain control is on.",
+   "Leave Williams on CA-20 by 11:30 a.m., or Redding on CA-299 by 1 p.m. Later than that, stop for the night."
+  ]
+ },
+ "backup": [
+  {
+   "kind": "starbucks",
+   "name": "Starbucks",
+   "town": "Redding",
+   "detail": "I-5 exit 677 · 4:30 a.m. to 7 p.m.",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.57146,-122.35094&travelmode=driving"
+  },
+  {
+   "kind": "dutch_bros",
+   "name": "Dutch Bros",
+   "town": "Redding",
+   "detail": "I-5 exit 677 · 5 a.m. to 10 p.m.",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.56534,-122.3536&travelmode=driving"
+  },
+  {
+   "kind": "gas",
+   "name": "Gas, I-5 exit 677",
+   "town": "Redding",
+   "detail": "Fill up here. Chevron, Shell, Arco, 76",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.57127,-122.36237&travelmode=driving"
+  },
+  {
+   "kind": "rest",
+   "name": "Moon Lim Lee rest area",
+   "town": "Before Weaverville",
+   "detail": "5 mi east of town",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.666377,-122.943556&travelmode=driving"
+  },
+  {
+   "kind": "starbucks",
+   "name": "Starbucks",
+   "town": "Weaverville",
+   "detail": "Main St",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.72106,-122.92712&travelmode=driving"
+  },
+  {
+   "kind": "cafe",
+   "name": "Highway 299 Coffee Co.",
+   "town": "Weaverville",
+   "detail": "930 Main St · listed 4:30 a.m. to 2 p.m.",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=930%20Main%20St%2C%20Weaverville%2C%20CA&travelmode=driving"
+  },
+  {
+   "kind": "gas",
+   "name": "Valero, others nearby",
+   "town": "Weaverville",
+   "detail": "Valero, Chevron, Redwoods Gas",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.72289,-122.92986&travelmode=driving"
+  },
+  {
+   "kind": "rest",
+   "name": "Francis B. Mathews rest area",
+   "town": "Before Willow Creek",
+   "detail": "3 mi east of Salyer",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.882761,-123.547142&travelmode=driving"
+  },
+  {
+   "kind": "cafe",
+   "name": "Espresso & More",
+   "town": "Willow Creek",
+   "detail": "39063 Highway 299 · old listing, may have closed",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=39063%20Highway%20299%2C%20Willow%20Creek%2C%20CA&travelmode=driving"
+  },
+  {
+   "kind": "gas",
+   "name": "Speedex",
+   "town": "Willow Creek",
+   "detail": "39143 Highway 299 · listed from 6 a.m.",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=39143%20Highway%20299%2C%20Willow%20Creek%2C%20CA&travelmode=driving"
+  },
+  {
+   "kind": "gas",
+   "name": "Gas station",
+   "town": "Blue Lake",
+   "detail": "Then US-101 at Arcata: see the list below",
+   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.88583,-123.98933&travelmode=driving"
   }
  ]
 }
