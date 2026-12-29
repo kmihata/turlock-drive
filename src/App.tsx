@@ -97,7 +97,7 @@ export function App() {
           {name === 'coast' ? (
             <div className="where">
               Coast way home
-              <small>{coastMi != null ? `Near ${nearestCoastTown(coastMi)} · US-101, then US-199` : 'Turlock to Grants Pass by US-101 and US-199'}</small>
+              <small>{coastMi != null ? `Near ${nearestCoastTown(coastMi)} · CA-20, US-101, US-199` : 'Turlock to Grants Pass by CA-20, US-101 and US-199'}</small>
             </div>
           ) : here != null ? (
             <div className="where">

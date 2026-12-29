@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-29a",
-  "updated": "2026-12-29T08:45:00-08:00",
+  "version": "2026-12-29b",
+  "updated": "2026-12-29T10:15:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
     "stopMinutesPerDrivingHour": 7,
@@ -566,11 +566,11 @@
     ],
     "coast": [
       {
-        "name": "Coast via US-101, then US-199",
+        "name": "Coast via Williams, CA-20 and US-101",
         "night": "Crescent City",
-        "day1Hours": 8.4,
-        "totalHours": 16.7,
-        "note": "Turlock → Santa Rosa → US-101 to Crescent City. Day 2: US-199 to Grants Pass, then I-5. Stops are on the Coast tab.",
+        "day1Hours": 8.3,
+        "totalHours": 16.5,
+        "note": "I-5 to Williams, CA-20 past Clear Lake, US-101 to Crescent City. Choose coast or I-5 at Williams. Day 2: US-199 to Grants Pass, then I-5.",
         "town": "Crescent City"
       },
       {

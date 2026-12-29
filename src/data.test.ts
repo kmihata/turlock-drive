@@ -134,7 +134,10 @@ describe('model', () => {
 
 describe('coast way home', () => {
   const town = (n: string) => coast.towns.find((t) => t.name === n)!.mi;
-  it('runs from Turlock by US-101 and US-199 to Grants Pass', () => {
+  it('runs from Turlock by Williams, CA-20, US-101 and US-199 to Grants Pass', () => {
+    expect(projectToCoast(39.1546, -122.1494).offMi).toBeLessThan(1); // Williams
+    expect(projectToCoast(39.1647, -122.9106).offMi).toBeLessThan(1); // Upper Lake
+    expect(projectToCoast(37.97, -122.52).offMi).toBeGreaterThan(30); // not San Rafael
     expect(COAST_MI).toBeGreaterThan(500);
     expect(Math.abs(projectToCoast(41.7558, -124.2026).mi - town('Crescent City'))).toBeLessThan(2);
     expect(Math.abs(projectToCoast(42.163, -123.648).mi - town('Cave Junction'))).toBeLessThan(2);

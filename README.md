@@ -8,7 +8,7 @@ Maps button that hands off to it.
 
 **Screens:** Next hour (by type or by time, gas on/off), All stops, Day plan
 (departure slider, hotspots, driver swaps), Tonight (overnight options heading
-home), Coast (US-101 and US-199 stops, Turlock to Grants Pass), Hotels, Where (location, picked town, printable backup).
+home), Coast (CA-20, US-101 and US-199 stops, Turlock to Grants Pass), Hotels, Where (location, picked town, printable backup).
 
 ## Replanning from the road
 

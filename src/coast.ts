@@ -4,7 +4,7 @@ import { StopKind } from './data';
 import type { Family } from './model';
 
 // The coast way home has its own miles and minutes, counted from Turlock in the
-// direction we drive it: US-101 to Crescent City, then US-199 to Grants Pass.
+// direction we drive it: I-5 to Williams, CA-20, US-101 to Crescent City, then US-199 to Grants Pass.
 
 const CoastStop = z.object({
   kind: StopKind,
