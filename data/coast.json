@@ -4581,14 +4581,14 @@
    {
     "name": "Backup: CA-299 from Redding",
     "good": "Skips Clear Lake, Mendocino and southern Humboldt. About the same drive time",
-    "bad": "3,200 ft summit with snow, slides, few services. Carry chains"
+    "bad": "3,200 ft summit with snow, slides, few services. Carry the tire socks"
    }
   ],
   "rules": [
    "US-101 closed or flooded between Arcata and Crescent City: wait a day. Both routes use it.",
    "CA-20 and US-101 open to Arcata: take CA-20.",
    "Either one closed, under a Flood Warning, or over an hour of delays: stay on I-5 to Redding for CA-299.",
-   "CA-299 is out too if it is closed, or needs chains and you have none. Then wait a day.",
+   "CA-299 is out too if it is closed, or Caltrans requires chains on all vehicles, or on all but 4WD and yours is not. Then wait a day.",
    "Do not take I-5 past Redding while the winter storm warning or chain control is on.",
    "Leave Williams on CA-20 by 11:30 a.m., or Redding on CA-299 by 1 p.m. Later than that, stop for the night."
   ]
