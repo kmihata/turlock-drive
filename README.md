@@ -6,7 +6,7 @@ A phone companion for the Seattle ↔ Turlock drive: south Sun Dec 27,
 Google Maps does navigation, traffic and live time estimates; every stop has a
 Maps button that hands off to it.
 
-**Screens:** Next hour (by type or by time, gas on/off), All stops, Day plan
+**Screens:** Next hour (by type or by time, gas on/off), All stops, Day plan (only when Direction is To Turlock)
 (departure slider, hotspots, driver swaps), Tonight (overnight options heading
 home), Coast (CA-20, US-101 and US-199 stops, Turlock to Grants Pass), Hotels, Where (location, picked town, printable backup).
 

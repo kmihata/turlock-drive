@@ -72,11 +72,16 @@ export function SwapBar({ s, here }: { s: Settings; here: number }) {
   const next = plan.shifts[s.shiftSet][s.dir].find((x) => isAhead(x.rm, s.dir, here, -1));
   if (!next) return null;
   const min = driveMinutes(here, next.rm);
+  const text = (
+    <span>
+      <b>Swap ~{fmtClock(nowMinOfDay() + min, false)}</b> · {next.name}, {fmtDur(min)}
+    </span>
+  );
+  // The Day plan it opens only covers the drive down.
+  if (s.dir === 'NB') return <div className="swapbar">{text}</div>;
   return (
     <a className="swapbar" href="#/day">
-      <span>
-        <b>Swap ~{fmtClock(nowMinOfDay() + min, false)}</b> · {next.name}, {fmtDur(min)}
-      </span>
+      {text}
       <span className="chev">›</span>
     </a>
   );

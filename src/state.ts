@@ -27,6 +27,18 @@ export function useStored<T>(key: string, initial: T): [T, (v: T) => void] {
   return [v, set];
 }
 
+/** Once per phone: turn a saved southbound setting around for the drive home. */
+export function startHomeward() {
+  try {
+    if (localStorage.getItem('turlock:homeward')) return;
+    const raw = localStorage.getItem('turlock:settings');
+    if (raw) localStorage.setItem('turlock:settings', JSON.stringify({ ...JSON.parse(raw), dir: 'NB' }));
+    localStorage.setItem('turlock:homeward', '1');
+  } catch {
+    /* private mode: the default is already northbound */
+  }
+}
+
 // ---------- location: continuous while the app is open ----------
 
 export type LocStatus = 'live' | 'stale' | 'waiting' | 'denied' | 'unavailable' | 'manual';

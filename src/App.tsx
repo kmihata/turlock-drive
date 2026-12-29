@@ -7,7 +7,7 @@ import { Coast } from './Coast';
 import { nearestCoastTown, onCoast, projectToCoast } from './coast';
 import { useHashRoute, useLocation, useOnline, useStored, type Settings } from './state';
 
-const DEFAULTS: Settings = { dir: 'SB', window: 60, view: 'type', gas: false, shiftSet: 'long' };
+const DEFAULTS: Settings = { dir: 'NB', window: 60, view: 'type', gas: false, shiftSet: 'long' };
 
 function statusText(status: string, ageMin: number, at: number | undefined) {
   switch (status) {
@@ -64,7 +64,8 @@ export function App() {
   const coastMi = cp && cp.offMi < 5 ? cp.mi : null;
   const coasting = cp != null && onCoast(cp.offMi, pos!.offMi);
 
-  const needsHere = name === 'next' || name === 'all' || name === '';
+  // Day plan only covers the drive down; heading home, an old link to it opens Next hour.
+  const needsHere = name === 'next' || name === 'all' || name === '' || (name === 'day' && s.dir === 'NB');
   let body;
   if (needsHere && here == null) {
     body = (
@@ -76,7 +77,7 @@ export function App() {
   } else if (needsHere && coasting) body = <div className="empty">This list covers I-5, which is {Math.round(pos!.offMi)} mi away.</div>;
   else if (name === 'coast') body = <Coast gpsMi={coastMi} />;
   else if (name === 'all') body = <AllStops s={s} here={here!} />;
-  else if (name === 'day') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} leave={leave} setLeave={setLeave} />;
+  else if (name === 'day' && s.dir === 'SB') body = <DayPlan s={s} set={set} home={home} setJoinMin={setJoinMin} pos={pos} leave={leave} setLeave={setLeave} />;
   else if (name === 'tonight') body = <Tonight here={here ?? 840} dir={s.dir} home={home} />;
   else if (name === 'hotels') body = <Hotels town={decodeURIComponent(rest.join('/') || 'Medford')} />;
   else if (name === 'where')
@@ -84,7 +85,7 @@ export function App() {
   else if (name === 'print') body = <Print />;
   else body = <NextHour s={s} set={set} here={here!} />;
 
-  const tab = name === 'all' || name === '' ? 'next' : name === 'hotels' ? 'tonight' : name === 'print' ? 'where' : name;
+  const tab = needsHere ? 'next' : name === 'hotels' ? 'tonight' : name === 'print' ? 'where' : name;
 
   return (
     <div className="app">
@@ -138,7 +139,7 @@ export function App() {
       </main>
       <nav className="tabs" aria-label="Screens">
         <a href="#/next" aria-current={tab === 'next' ? 'page' : undefined}>Next hour</a>
-        <a href="#/day" aria-current={tab === 'day' ? 'page' : undefined}>Day plan</a>
+        {s.dir === 'SB' && <a href="#/day" aria-current={tab === 'day' ? 'page' : undefined}>Day plan</a>}
         <a href="#/tonight" aria-current={tab === 'tonight' ? 'page' : undefined}>Tonight</a>
         <a href="#/coast" aria-current={tab === 'coast' ? 'page' : undefined}>Coast</a>
         <a href="#/where" aria-current={tab === 'where' ? 'page' : undefined}>Where</a>

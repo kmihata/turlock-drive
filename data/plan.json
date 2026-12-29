@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-29b",
-  "updated": "2026-12-29T10:15:00-08:00",
+  "version": "2026-12-29c",
+  "updated": "2026-12-29T10:45:00-08:00",
   "note": "Edit this file to replan. Route miles (rm) are southbound miles from downtown Seattle. Times are planning estimates; Google Maps has the live numbers.",
   "timing": {
     "stopMinutesPerDrivingHour": 7,

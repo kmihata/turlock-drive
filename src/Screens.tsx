@@ -146,7 +146,9 @@ export function DayPlan({ s, set, home, setJoinMin, pos, leave, setLeave }: { s:
 // ---------- Tonight (return planner) ----------
 
 export function Tonight({ here, dir, home }: { here: number; dir: Dir; home: Home }) {
-  const [useNow, setUseNow] = useState(dir === 'NB');
+  // Until we are under way, plan from a set leaving time rather than from now.
+  const [picked, setUseNow] = useState<boolean | null>(null);
+  const useNow = picked ?? (dir === 'NB' && here < TOTAL_RM - 10);
   const [leaveStr, setLeaveStr] = useStored('returnLeave', plan.return.defaultLeave);
   const startRm = dir === 'NB' && useNow ? here : TOTAL_RM;
   const start = useNow ? nowMinOfDay() : parseHHMM(leaveStr);
