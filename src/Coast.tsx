@@ -22,9 +22,10 @@ export function Coast({ gpsMi }: { gpsMi: number | null }) {
   // The next two hours once we are on the road; the whole route when planning.
   const win = chosen ?? (gpsMi != null ? 120 : 9999);
   const [show, setShow] = useStored<'all' | Family>('coastShow', 'all');
-  const here = picked ?? gpsMi ?? 0;
-  const list = coastAhead(here, win, show);
   const cc = coast.towns.find((t) => t.name === 'Crescent City')!;
+  // The drive down the coast is done, so start from Crescent City without a location.
+  const here = picked ?? gpsMi ?? cc.mi;
+  const list = coastAhead(here, win, show);
   const target = here < cc.mi - 1 ? cc : { name: 'Grants Pass', mi: COAST_MI };
   const left = withStops(coastMinAt(target.mi) - coastMinAt(here));
 
@@ -41,7 +42,7 @@ export function Coast({ gpsMi }: { gpsMi: number | null }) {
       <label className="field">
         Starting from
         <select value={picked ?? ''} onChange={(e) => setPicked(e.target.value === '' ? null : Number(e.target.value))}>
-          <option value="">{gpsMi != null ? 'My location' : 'Turlock (no location on this route)'}</option>
+          <option value="">{gpsMi != null ? 'My location' : 'Crescent City (no location on this route)'}</option>
           {coast.towns.slice(0, -1).map((t) => (
             <option key={t.name} value={t.mi}>{t.name}</option>
           ))}
@@ -68,32 +69,10 @@ export function Coast({ gpsMi }: { gpsMi: number | null }) {
         </div>
       </details>
       <details className="branch">
-        <summary><b>Which way on Thursday?</b></summary>
-        {coast.choice.routes.map((r) => (
-          <p key={r.name} style={{ margin: '8px 0', fontSize: 14 }}>
-            <b>{r.name}</b><br />
-            For: {r.good}.<br />
-            Against: {r.bad}.
-          </p>
-        ))}
+        <summary><b>{coast.choice.title}</b></summary>
         <ol style={{ margin: '8px 0', paddingLeft: 20, fontSize: 14 }}>
           {coast.choice.rules.map((x) => <li key={x}>{x}</li>)}
         </ol>
-      </details>
-      <details className="branch">
-        <summary><b>Backup stops: CA-299</b> · Redding to Arcata</summary>
-        <div className="exitgroup coast">
-          {coast.backup.filter((b) => show === 'all' || coastFamily(b) === show).map((b) => (
-            <div className="listrow" key={b.maps}>
-              <span className="k"><Tag fam={coastFamily(b)} /></span>
-              <span className="t">
-                <b>{b.name}</b>
-                <span>{b.town} · {b.detail}</span>
-              </span>
-              <MapsButton href={b.maps} label={b.name} />
-            </div>
-          ))}
-        </div>
       </details>
       {groups.length === 0 && <div className="empty">Nothing of this kind in that time. Try a longer distance ahead.</div>}
       {groups.map((g) => (

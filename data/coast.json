@@ -116,7 +116,7 @@
   },
   {
    "name": "Crescent City",
-   "mi": 460.8
+   "mi": 459.4
   },
   {
    "name": "Gasquet",
@@ -136,29 +136,20 @@
   }
  ],
  "roads": {
-  "checked": "Thu Dec 31, 6:28 a.m.",
+  "checked": "Fri Jan 1, 8:35 a.m.",
   "items": [
-   "CA-20 and US-101 are open on this route, with no closures listed.",
-   "US-101 is down to one northbound lane in spots near Leggett and in southern Humboldt, plus roadwork.",
-   "Flood Watch until 4 a.m. Fri, with a risk of slides on CA-20 and US-101. Flood levels are easing.",
-   "Showers all day, thunderstorms on the coast. Small hail can make US-101 slick.",
-   "CA-299 backup: not today. Winter storm warning, with snow above 2,500 ft.",
-   "I-5 past Redding: not today. Chain controls from Dunsmuir to Weed.",
-   "Fri on US-199: rain and snow mixed, with 1 to 2 inches of wet snow possible near the Oregon line by early morning."
+   "US-199 and I-5 in Oregon: no closures listed. Dry all day.",
+   "Cross the US-199 summit after about 10 a.m. Forecast there: 30°F at 9, 32° at 10 and 35° at 11. Expect ice in shade and on bridges.",
+   "US-199 near Gasquet: one-way section, about 10 minutes.",
+   "Hayes Hill and Sexton Summit: bare pavement at 6:46 a.m., but near freezing.",
+   "I-5 Canyon Creek Pass, before Canyonville: spots of ice at 6:53 a.m.",
+   "Dense fog advisory around Canyonville until noon. Fog patches from Hayes Hill to Cottage Grove.",
+   "I-5 north, 9 miles south of Roseburg: crash reported at 8:02 a.m., little delay.",
+   "I-5 north, 3 and 6 miles south of Wolf Creek: high water, under 20 minutes. These reports are 2 to 4 days old.",
+   "Oregon passes: carry chains or traction tires. Keep the tire socks within reach.",
+   "Washington roads were not checked. Look at WSDOT near Portland."
   ],
   "links": [
-   {
-    "label": "Caltrans CA-20",
-    "url": "https://roads.dot.ca.gov/?roadnumber=20"
-   },
-   {
-    "label": "Caltrans CA-299",
-    "url": "https://roads.dot.ca.gov/?roadnumber=299"
-   },
-   {
-    "label": "Caltrans US-101",
-    "url": "https://roads.dot.ca.gov/?roadnumber=101"
-   },
    {
     "label": "Caltrans US-199",
     "url": "https://roads.dot.ca.gov/?roadnumber=199"
@@ -172,8 +163,12 @@
     "url": "https://tripcheck.com/"
    },
    {
-    "label": "Crescent City weather",
-    "url": "https://forecast.weather.gov/MapClick.php?lat=41.7558&lon=-124.2026"
+    "label": "WSDOT (Washington)",
+    "url": "https://wsdot.com/travel/real-time/"
+   },
+   {
+    "label": "US-199 summit weather",
+    "url": "https://forecast.weather.gov/MapClick.php?lat=41.97&lon=-123.72"
    }
   ]
  },
@@ -4573,104 +4568,11 @@
   }
  ],
  "choice": {
-  "routes": [
-   {
-    "name": "First choice: CA-20 from Williams",
-    "good": "No snowy summit, more towns",
-    "bad": "Flooding, slides, one-lane spots"
-   },
-   {
-    "name": "Backup: CA-299 from Redding",
-    "good": "Skips Clear Lake, Mendocino and southern Humboldt. About the same drive time",
-    "bad": "3,200 ft summit with snow, slides, few services. Carry the tire socks"
-   }
-  ],
+  "title": "If US-199 closes",
   "rules": [
-   "US-101 closed or flooded between Arcata and Crescent City: wait a day. Both routes use it.",
-   "CA-20 and US-101 open to Arcata: take CA-20.",
-   "Either one closed, under a Flood Warning, or over an hour of delays: stay on I-5 to Redding for CA-299.",
-   "CA-299 is out too if it is closed, or chains are required on all vehicles with no 4WD exception. Then wait a day.",
-   "Do not take I-5 past Redding while the winter storm warning or chain control is on.",
-   "Leave Williams on CA-20 by 11:30 a.m., or Redding on CA-299 by 1 p.m. Later than that, stop for the night."
+   "Check Caltrans and TripCheck for a reopening time first. A short wait beats the detour.",
+   "Detour: US-101 north to Reedsport, then OR-38 east to I-5. It is longer, and its roads were not checked today.",
+   "Chains required on all vehicles, with no exception for all-wheel drive: do not go. Wait."
   ]
- },
- "backup": [
-  {
-   "kind": "starbucks",
-   "name": "Starbucks",
-   "town": "Redding",
-   "detail": "I-5 exit 677 · 4:30 a.m. to 7 p.m.",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.57146,-122.35094&travelmode=driving"
-  },
-  {
-   "kind": "dutch_bros",
-   "name": "Dutch Bros",
-   "town": "Redding",
-   "detail": "I-5 exit 677 · 5 a.m. to 10 p.m.",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.56534,-122.3536&travelmode=driving"
-  },
-  {
-   "kind": "gas",
-   "name": "Gas, I-5 exit 677",
-   "town": "Redding",
-   "detail": "Fill up here. Chevron, Shell, Arco, 76",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.57127,-122.36237&travelmode=driving"
-  },
-  {
-   "kind": "rest",
-   "name": "Moon Lim Lee rest area",
-   "town": "Before Weaverville",
-   "detail": "5 mi east of town",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.666377,-122.943556&travelmode=driving"
-  },
-  {
-   "kind": "starbucks",
-   "name": "Starbucks",
-   "town": "Weaverville",
-   "detail": "Main St",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.72106,-122.92712&travelmode=driving"
-  },
-  {
-   "kind": "cafe",
-   "name": "Highway 299 Coffee Co.",
-   "town": "Weaverville",
-   "detail": "930 Main St · listed 4:30 a.m. to 2 p.m.",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=930%20Main%20St%2C%20Weaverville%2C%20CA&travelmode=driving"
-  },
-  {
-   "kind": "gas",
-   "name": "Valero, others nearby",
-   "town": "Weaverville",
-   "detail": "Valero, Chevron, Redwoods Gas",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.72289,-122.92986&travelmode=driving"
-  },
-  {
-   "kind": "rest",
-   "name": "Francis B. Mathews rest area",
-   "town": "Before Willow Creek",
-   "detail": "3 mi east of Salyer",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.882761,-123.547142&travelmode=driving"
-  },
-  {
-   "kind": "cafe",
-   "name": "Espresso & More",
-   "town": "Willow Creek",
-   "detail": "39063 Highway 299 · old listing, may have closed",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=39063%20Highway%20299%2C%20Willow%20Creek%2C%20CA&travelmode=driving"
-  },
-  {
-   "kind": "gas",
-   "name": "Speedex",
-   "town": "Willow Creek",
-   "detail": "39143 Highway 299 · listed from 6 a.m.",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=39143%20Highway%20299%2C%20Willow%20Creek%2C%20CA&travelmode=driving"
-  },
-  {
-   "kind": "gas",
-   "name": "Gas station",
-   "town": "Blue Lake",
-   "detail": "Then US-101 at Arcata: see the list below",
-   "maps": "https://www.google.com/maps/dir/?api=1&destination=40.88583,-123.98933&travelmode=driving"
-  }
- ]
+ }
 }
